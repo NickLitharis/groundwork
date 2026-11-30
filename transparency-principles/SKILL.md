@@ -1,6 +1,7 @@
 ---
 name: transparency-principles
-description: Use when designing a component to be inspected, debugged, or maintained: how much abstraction to place over data, keeping a failure's origin visible in code, or whether a dependency is live. Not observability tooling.
+description: >-
+  Use when designing a component to be inspected, debugged, or maintained: how much abstraction to place over data, keeping a failure's origin visible in code, or whether a dependency is live. Not observability tooling.
 ---
 
 # Make behavior visible

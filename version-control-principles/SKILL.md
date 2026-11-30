@@ -13,7 +13,7 @@ Before changing repository state, read its contribution instructions, automation
 
 ## Know what will be recorded
 
-In Git, `HEAD` is the current committed snapshot, the **index** is the exact proposed next snapshot, and the **working tree** contains files currently checked out and edited. Untracked files are not in either snapshot. Inspect status plus staged and unstaged diffs before changing or recording state. A later edit to a staged file does not update the index automatically; stage it again only if that edit belongs in the proposed commit.
+In Git, `HEAD` is the current committed snapshot, the **index** is the exact proposed next snapshot, and the **working tree** contains files currently checked out and edited. An untracked working-tree file has no entry in the index; its path may still exist in `HEAD` or earlier commits. Inspect status plus staged and unstaged diffs before changing or recording state. A later edit to a staged file does not update the index automatically; stage it again only if that edit belongs in the proposed commit.
 
 Stage only the task’s paths or hunks. Review the staged diff—including deletions, renames, generated output, and sensitive data—before recording it. Prefer explicit path/hunk selection over broad staging when other work may be present. A shared working tree or index can change between inspection and commit: refresh status/diffs before acting, avoid racing another editor or agent, and coordinate rather than assuming your earlier view is still current. Never reset another person’s index or overwrite edits to create a clean slate.
 

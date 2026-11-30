@@ -1,6 +1,7 @@
 ---
 name: interface-principles
-description: Use when designing a command-line or function interface: defaults, stdout versus stderr, exit status, discoverability, or scriptability. General interface principles, not HTTP or REST API design.
+description: >-
+  Use when designing a command-line or function interface: defaults, stdout versus stderr, exit status, discoverability, or scriptability. General interface principles, not HTTP or REST API design.
 ---
 
 # Design interfaces that do the expected thing

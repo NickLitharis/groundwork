@@ -5,7 +5,7 @@ Apply these conventions to tools intended for command-line automation. Adapt to 
 ## Streams and composition
 
 - Accept standard input when streaming is natural. Support explicit file operands when useful. `-` commonly denotes stdin, but follow the tool's documented contract.
-- Write result data to stdout and diagnostics or progress to stderr. A successful command that produces data should not have empty stdout.
+- Write result data to stdout and diagnostics or progress to stderr. Empty stdout is valid when the output contract permits it, such as a filter returning zero records.
 - Keep machine-readable output stable. Do not mix banners, progress, colors, or explanatory prose into JSON or other structured output. Offer a separate human-readable mode when needed.
 - Do not require a terminal or prompt in unattended operation. Make interactive behavior explicit, and decide how missing credentials or confirmations fail in scripts.
 - Avoid hardcoded output destinations and implicit writes. Use stdout or an explicit destination, and respect existing overwrite guarantees.
@@ -41,4 +41,4 @@ Requirement: select warning records from newline-delimited JSON, then pass the r
 select-warnings events.jsonl | summarize-warnings > report.json
 ```
 
-A suitable contract: optional file operand with stdin fallback, one matching record per stdout line, diagnostics on stderr, nonzero status for invalid input, and documented partial-output semantics. Test a real pipeline as well as invalid input and a large stream. Do not add plugins or several layers of configuration to satisfy this requirement.
+A suitable contract: optional file operand with stdin fallback, one matching record per stdout line, diagnostics on stderr, nonzero status for invalid input, and documented partial-output semantics. Valid input with no warnings exits successfully and writes no records. Test a real pipeline as well as invalid input and a large stream. Do not add plugins or several layers of configuration to satisfy this requirement.

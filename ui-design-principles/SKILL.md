@@ -1,6 +1,7 @@
 ---
 name: ui-design-principles
-description: Use when designing or reshaping a user interface's look, layout, type, motion, or on-screen words: buttons, labels, errors, empty states, feedback. Product-specific choices and accessibility floors. Not a brand guide.
+description: >-
+  Use when designing or reshaping a user interface's look, layout, type, motion, or on-screen words: buttons, labels, errors, empty states, feedback. Product-specific choices and accessibility floors. Not a brand guide.
 ---
 
 # Make interface choices for this product, not from habit
@@ -17,7 +18,7 @@ Give the interface one memorable element, usually the first thing a viewer sees,
 
 ## Use type deliberately
 
-Choose one typeface family, or two that are clearly distinct. Set a type scale with chosen weights and spacing. Give type a visible role when it is the headline, rather than treating it as neutral text. Keep body lines short: the WCAG 2.2 recommendation (a AAA criterion, 1.4.8) is no more than 80 characters per line. Give serif body text slightly more line height than sans-serif.
+Choose one typeface family, or two that are clearly distinct. Set a type scale with chosen weights and spacing. Give type a visible role when it is the headline, rather than treating it as neutral text. Keep body lines short. For line width, WCAG 2.2 criterion 1.4.8 (AAA) calls for a way to achieve no more than 80 characters or glyphs per line, or 40 for Chinese, Japanese, and Korean text. The browser or other user agent can provide that mechanism; the default layout need not use those widths. Give serif body text slightly more line height than sans-serif.
 
 Avoid the treatments that most often make a page look generated: highlighting one word in a headline, all-caps labels, and small labels placed above every heading.
 

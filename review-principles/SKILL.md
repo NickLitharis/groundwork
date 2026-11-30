@@ -1,6 +1,7 @@
 ---
 name: review-principles
-description: Use when judging a change, repository, or design before it ships: what a review must check, whether a finding is real, its severity, how an independent reviewer works, and when a review ends. Not test design.
+description: >-
+  Use when judging a change, repository, or design before it ships: what a review must check, whether a finding is real, its severity, how an independent reviewer works, and when a review ends. Not test design.
 ---
 
 # Review to find what would break, and say why

@@ -1,6 +1,7 @@
 ---
 name: evolution-principles
-description: Use when a change must coexist with existing consumers, stored data, or multiple versions: API or schema changes, migrations, deprecations, rollouts. Separates refactors from contract changes. Not a release runbook.
+description: >-
+  Use when a change must coexist with existing consumers, stored data, or multiple versions: API or schema changes, migrations, deprecations, rollouts. Separates refactors from contract changes. Not a release runbook.
 ---
 
 # Evolve software without confusing code cleanup with contract change
@@ -37,7 +38,7 @@ A text search finds callers; it does not find every break. Ask what the change i
 
 Search stops at boundaries. Check the source of libraries at the version the project pins, timing such as async order, teardown, and retries, and data that leaves the code: API responses, stored columns, file formats, configuration, and other languages that read the same data.
 
-Grade each key fact by proof. Saying it is worthless alone. Pointing at a file and line is weak. Tracing the failure path and showing it cannot be reached is stronger. The strongest is a script or test against the real code that fails if the fact is wrong, and cheap enough to write for most facts. Report each fact with its grade, the command, and its output, and list what stayed unproven. A convincing write-up is not proof, and finding a real break ends the analysis with a repro.
+Grade each key fact by the evidence. A file and line identify a claim; tracing the relevant path shows why it holds or fails. Prefer a focused script or test against the real code when practical. If a break cannot be reproduced locally, trace the violation from the changed behavior to the consumer's contract and cite available consumer evidence, such as a rejection log. Report what each check showed, including commands and results when run, and state what remains unverified.
 
 ## Check the result
 

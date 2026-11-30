@@ -1,6 +1,7 @@
 ---
 name: composition-principles
-description: Use when choosing how programs or components connect: pipelines, filters, wrappers, subprocesses, interactive child processes, sockets, or RPC. Covers coupling and who owns control flow. Not shell syntax or a message broker.
+description: >-
+  Use when choosing how programs or components connect: pipelines, filters, wrappers, subprocesses, interactive child processes, sockets, or RPC. Covers coupling and who owns control flow. Not shell syntax or a message broker.
 ---
 
 # Connect parts with the least coupling that works

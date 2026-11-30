@@ -1,6 +1,7 @@
 ---
 name: documentation-principles
-description: Use when writing or reviewing documentation, deciding what to document, or organizing docs by reader need: tutorial, how-to, reference, or explanation. Also covers agent-facing project docs. Not a toolchain guide.
+description: >-
+  Use when writing or reviewing documentation, deciding what to document, or organizing docs by reader need: tutorial, how-to, reference, or explanation. Also covers agent-facing project docs. Not a toolchain guide.
 ---
 
 # Organize documentation by the reader's need
