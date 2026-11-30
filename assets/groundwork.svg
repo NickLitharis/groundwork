@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" fill="none">
+  <defs>
+    <clipPath id="frame"><rect width="900" height="206" rx="14"/></clipPath>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" stroke="#8694ff" stroke-opacity=".25"/>
+    </pattern>
+    <path id="mark" d="M0 0H204V42H48V144H157V104H108V64H204V192H0Z"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H900V206H0Z" fill="#151d40"/>
+    <path d="M287 206 555 0H900V206Z" fill="#445aff"/>
+    <path d="M0 0H900V206H0Z" fill="url(#grid)"/>
+
+    <g stroke="#8694ff" stroke-opacity=".65">
+      <path d="M-28 173H134L234 96H387M-28 193H205L278 137H392M-28 153H62L190 55H416"/>
+      <path d="M49 31H77M63 17V45M810 164H838M824 150V178"/>
+    </g>
+    <g fill="#ff9c83">
+      <circle cx="134" cy="173" r="4"/>
+      <circle cx="190" cy="55" r="4"/>
+      <circle cx="278" cy="137" r="4"/>
+    </g>
+
+    <use href="#mark" transform="matrix(1.17 .24 -.66 .46 560 60)" fill="#151d40"/>
+    <use href="#mark" transform="matrix(1.17 .24 -.66 .46 560 43)" fill="#8694ff"/>
+    <use href="#mark" transform="matrix(1.17 .24 -.66 .46 560 26)" fill="#f4f4ff"/>
+    <path d="M560 26 799 74 772 94 599 59 560 26Z" fill="#d9ddff"/>
+    <path d="M771 93 799 74V91L771 111Z" fill="#ff9c83"/>
+  </g>
+</svg>

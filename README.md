@@ -1,31 +1,23 @@
-<h1 align="center">Groundwork</h1>
+# Groundwork
 
-<p align="center">
-  <strong>Engineering principles for coding agents.</strong><br>
-  Book-grounded guidance, adapted for modern software work.
-</p>
+Portable engineering skills for coding agents. Use them to scope a change, reason through tradeoffs, or verify what actually works.
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#the-skills">The skills</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#books-and-modern-practice">Sources</a> ·
-  <a href="#evaluation">Evaluation</a>
-</p>
+![Layered G monogram on a cobalt engineering grid](assets/groundwork.svg)
 
-Groundwork is a collection of twenty-four focused skills for coding agents. Each connects engineering principles to concrete decisions about scope, design, failures, data, performance, and collaboration. Use the skills with your agent's native loader or have it read the Markdown directly.
+**[Try a skill](#quick-start)** · [Browse all 24](#the-skills) · [Install](#install) · [Sources](#books-and-modern-practice) · [Evaluation](#evaluation)
 
 ## Quick start
 
-From a checkout your agent can read, try:
+Open a checkout your agent can read and give it a skill plus a task:
 
 ```text
-Read engineering-principles/SKILL.md and follow its guidance.
-Inspect this project before proposing changes. Implement the requested
-behavior using its existing conventions, then verify the result.
+Read engineering-principles/SKILL.md.
+Inspect the project first. Follow its
+conventions, make the requested change,
+and verify the result.
 ```
 
-Choose a skill from the catalog below, or [install the collection](#install) for native discovery. Loading and automatic selection depend on your agent.
+No install is required for direct use. For native discovery, see [Install](#install).
 
 <details>
 <summary>What Groundwork asks the agent to do</summary>
@@ -41,40 +33,57 @@ These are intended behaviors, not measured claims of improvement. Groundwork com
 
 ## The skills
 
-Planning and engineering provide the foundations. Load specialist depth when the task needs it; a small edit does not need many skill reads or a planning document.
+Start with [Planning](planning-principles/SKILL.md) when the outcome, scope, or sequence is unclear, or [Engineering](engineering-principles/SKILL.md) when you need a correct, maintainable design. Open a group for more targeted guidance.
+
+<details>
+<summary><strong>Diagnose and verify</strong> · 6 skills</summary>
 
 | Skill | Reach for it when… |
 |---|---|
-| [Planning](planning-principles/SKILL.md) | The outcome, scope, or sequence is unclear. |
-| [Engineering](engineering-principles/SKILL.md) | You need a correct design that stays understandable. |
 | [Debugging](debugging-principles/SKILL.md) | A failure needs a causal explanation. |
-| [Testing](testing-principles/SKILL.md) | You need evidence that could catch a broken contract. |
-| [Evolution](evolution-principles/SKILL.md) | Consumers or stored data must survive a change. |
-| [Reliability](reliability-principles/SKILL.md) | Timeouts, concurrent work, overload, or recovery matter. |
+| [Testing](testing-principles/SKILL.md) | You need a check that could catch a broken contract. |
+| [Reliability](reliability-principles/SKILL.md) | Timeouts, concurrency, overload, or recovery matter. |
 | [Security](security-principles/SKILL.md) | Authority, assets, or trust boundaries are changing. |
 | [Performance](performance-principles/SKILL.md) | A workload is slow, resource-heavy, or scaling poorly. |
-| [Data modeling](data-modeling-principles/SKILL.md) | Identity, relationships, or the meaning of data needs care. |
-| [Version control](version-control-principles/SKILL.md) | Changes need recording, integration, or safe recovery. |
-| [Unix philosophy](unix-philosophy-principles/SKILL.md) | Deciding a component's scope, or whether a design has grown too large or clever. |
-| [Modularity](modularity-principles/SKILL.md) | Choosing module boundaries, or judging whether a module hides its decisions. |
-| [Textuality](textuality-principles/SKILL.md) | Designing a file format, protocol, or record that programs or people exchange. |
-| [Transparency](transparency-principles/SKILL.md) | Making behavior inspectable, or deciding how failures should stay visible. |
-| [Composition](composition-principles/SKILL.md) | Choosing how programs or components connect: pipes, subprocesses, sockets, or RPC. |
-| [Minilanguage and generation](minilanguage-generation-principles/SKILL.md) | Deciding whether a problem needs a minilanguage, or whether output should be generated. |
-| [Configuration](configuration-principles/SKILL.md) | Adding settings, or deciding where they live and how they override each other. |
-| [Interface](interface-principles/SKILL.md) | Designing a command-line or function interface: output, errors, exit status, and scripting. |
-| [Documentation](documentation-principles/SKILL.md) | Deciding what to document and how to organize it for the reader's need. |
-| [Portability](portability-principles/SKILL.md) | Code must run on other platforms, runtimes, or dependency versions. |
-| [Communication](communication-principles/SKILL.md) | Reporting results, failures, or questions to the user. |
-| [Review](review-principles/SKILL.md) | Judging a change, repository, or design before it ships. |
-| [Debt](debt-principles/SKILL.md) | Deferring work on purpose, or reviewing the deferrals already in a codebase. |
-| [UI design](ui-design-principles/SKILL.md) | Designing a user interface's look, layout, motion, or the words on screen, including accessibility floors. |
+| [Review](review-principles/SKILL.md) | You need to judge a change, repository, or design before it ships. |
 
-The boundaries matter. Data modeling defines meaning; evolution manages a change to an existing contract. Debugging seeks causes; testing assesses behavior. Performance investigates measured costs; reliability handles operational failure. Version control manages repository history, not deployment or data rollback. Each newer skill owns one concern: unix-philosophy names the design rules, modularity owns boundaries, composition owns connections, and interface owns the user-facing contract. Engineering and planning point to these skills rather than restating them.
+</details>
+
+<details>
+<summary><strong>Design and connect</strong> · 11 skills</summary>
+
+| Skill | Reach for it when… |
+|---|---|
+| [Data modeling](data-modeling-principles/SKILL.md) | You need to define identity, relationships, or the meaning of data. |
+| [Unix philosophy](unix-philosophy-principles/SKILL.md) | A component’s scope or complexity is in question. |
+| [Modularity](modularity-principles/SKILL.md) | You’re choosing what a module exposes and what it hides. |
+| [Textuality](textuality-principles/SKILL.md) | You’re choosing a format for data that people or programs exchange. |
+| [Transparency](transparency-principles/SKILL.md) | Behavior needs to be inspectable and failures need to stay visible. |
+| [Composition](composition-principles/SKILL.md) | You’re connecting parts through pipes, subprocesses, sockets, or RPC. |
+| [Minilanguage and generation](minilanguage-generation-principles/SKILL.md) | You’re weighing a small language or deciding what to generate. |
+| [Configuration](configuration-principles/SKILL.md) | You’re deciding where settings live and which take precedence. |
+| [Interface](interface-principles/SKILL.md) | A command or function needs a contract for output, errors, and defaults. |
+| [Portability](portability-principles/SKILL.md) | Code needs to run across platforms, runtimes, or versions. |
+| [UI design](ui-design-principles/SKILL.md) | You’re choosing a screen’s layout, type, motion, words, or accessibility defaults. |
+
+</details>
+
+<details>
+<summary><strong>Maintain and collaborate</strong> · 5 skills</summary>
+
+| Skill | Reach for it when… |
+|---|---|
+| [Evolution](evolution-principles/SKILL.md) | Existing consumers or stored data must survive a change. |
+| [Version control](version-control-principles/SKILL.md) | Changes need recording, integration, or safe recovery. |
+| [Documentation](documentation-principles/SKILL.md) | You need to decide what readers need and where it belongs. |
+| [Communication](communication-principles/SKILL.md) | You need to report a result, failure, or question. |
+| [Debt](debt-principles/SKILL.md) | A deliberate shortcut needs a limit and a trigger for revisiting it. |
+
+</details>
 
 ## Install
 
-Groundwork is a set of Markdown instructions with bundled references. It is intended for any coding agent that can read project files or accept instructions in its context. Native skill discovery, installation paths, and invocation syntax depend on the agent; compatibility with every agent has not been tested.
+There is no shared runtime or package to install. Use your agent’s documented setup; native discovery and compatibility vary by agent.
 
 ### Agents with native skill support
 
@@ -84,7 +93,6 @@ For a local checkout on a system with Bash and symbolic links, set `GROUNDWORK_S
 
 <details>
 <summary>Link all skills from a local checkout</summary>
-
 
 ```bash
 (
@@ -112,15 +120,14 @@ Reload skills or start a new session as your agent requires. Links pick up chang
 
 ### Agents without native skill support
 
-Ask the agent to read the relevant `SKILL.md` from this checkout and follow its guidance, loading linked practical references when needed. If the agent cannot read files, supply the relevant file contents through its supported instruction mechanism. There is no shared runtime or external package to install.
+Ask the agent to read the relevant `SKILL.md` from this checkout and load any linked references it needs. If the agent cannot read files, give it the skill text through its supported instruction mechanism.
 
 ## Use
 
-Use your agent's native skill-selection mechanism, or ask it to read a skill directly. Automatic selection is agent-dependent and not guaranteed. For example, from this checkout:
+Choose a skill for the decision at hand. For a stored-data migration, use Evolution to protect existing consumers and Data modeling to define what records mean. For a slow endpoint, use Performance to measure cost and Debugging to find the cause.
 
 <details>
-<summary>Example requests for the skills</summary>
-
+<summary>Copyable prompts for all 24 skills</summary>
 
 ```text
 Read planning-principles/SKILL.md. Scope the CSV export and define observable acceptance.
@@ -151,7 +158,7 @@ Read ui-design-principles/SKILL.md. Review this checkout form's contrast, error 
 
 </details>
 
-Select skills for the uncertainty in the task. A migration may need evolution plus data modeling; a slow endpoint may need performance plus debugging. There is no mandatory sequence. A request for a plan or review does not authorize implementation.
+There’s no mandatory sequence. A request for a plan or review doesn’t authorize implementation.
 
 ## Books and modern practice
 
@@ -171,7 +178,6 @@ Unix philosophy contributes cohesion, composition, and measurement without requi
 
 <details>
 <summary>Browse source notes for all skills</summary>
-
 
 | Skill | Detailed provenance and inspected-source limits |
 |---|---|
@@ -224,12 +230,12 @@ The foundations use original synthesis informed by these sources. The linked not
 
 ## Evaluation
 
-Skill structure and reference links have been validated. Automatic selection and a comparative effectiveness benefit for the suite have not been established.
+**What’s verified:** Skill structure and bundled reference links. The suite has not demonstrated reliable automatic selection or a comparative effectiveness benefit.
 
-Earlier local experiments evaluated engineering and planning, not the current suite. The fourteen skills added after the original ten (eleven Unix-derived skills, review, debt, and UI design) have not been evaluated at all. Several principles were also migrated into existing skills (testing, evolution, documentation, communication) after the original evaluation, so those skills no longer match the evaluated text. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
+Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 14 skills added after the original ten have not been evaluated. The current Testing, Evolution, Documentation, and Communication skills also differ from their earlier text. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
 
 <details>
-<summary>Initial specialist smoke results (2026-11-21)</summary>
+<summary>Eight specialist smoke tasks (2026-11-21)</summary>
 
 Eight specialist tasks were run with and without their applicable skill using `openai-codex/gpt-6-luna`, medium thinking. Each task had four executable checks. The table shows a fresh follow-up after correcting checker defects found in an earlier round.
 
@@ -251,11 +257,8 @@ This is one run per condition per task, with checker revisions informed by earli
 
 </details>
 
-For a meaningful comparison:
-
 <details>
 <summary>How to compare agent runs fairly</summary>
-
 
 1. Freeze the task, acceptance criteria, and project state before running either condition.
 2. Use isolated copies with the same model, tools, permissions, and unrelated instructions. Record the exact skill text supplied.
@@ -263,23 +266,6 @@ For a meaningful comparison:
 4. Judge actual behavior, compatibility, failure handling, data preservation, and review effort. Retain failures and repeat runs before drawing stronger conclusions.
 
 Principles mentioned, lines generated, and successful discovery are not evidence of better engineering.
-
-</details>
-
-## Repository map
-
-<details>
-<summary>Published files and historical names</summary>
-
-
-| Path | Contents |
-|---|---|
-| `*-principles/SKILL.md` | Focused task guidance and skill triggers. |
-| `*-principles/references/` | Deeper examples, source mappings, and evidence limits. |
-| `README.md` | Installation, usage, source index, and evaluation limits. |
-| `.gitignore` | Keeps local authoring research, evaluations, and generated files out of the published collection. |
-
-Groundwork is the suite name; skill identifiers remain unchanged. Historically, `engineering-fundamentals` became `engineering-principles` and `scope-and-plan` became `planning-principles`. The eight specialists are additions, not renames of existing workflow skills. Historical evaluation artifacts retain their original names, inputs, and hashes. Use fresh workspaces for new comparisons.
 
 </details>
 
