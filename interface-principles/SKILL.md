@@ -26,11 +26,11 @@ A script can react only to what the program reports through its exit status and 
 
 ## Make function calls clear at the call site
 
-A reader should understand a call without opening the function. Name the function for its result or effect. Avoid bare boolean arguments: `create_user(name, email, True)` hides its meaning, so use a named argument, an enum, or two functions. Put units in the name or type, such as `timeout_seconds`. When two parameters have the same type and are easy to swap, make callers name them.
+A reader should understand a call without opening the function. Name the function for its result or effect. Avoid bare boolean arguments: `create_user(name, email, True)` hides its meaning, so use a named argument, an enum, or two functions. Put units in the name or type, such as `timeout_seconds`. When two parameters have the same type and are easy to swap, make callers name them or give them distinct types.
 
 Keep required parameters few, and give the rest defaults that are safe. A default that deletes, overwrites, or skips a check is not safe.
 
-Return one predictable shape. Use an empty list for "no results", not null in some cases and a list in others. Signal failure the way the language and codebase already do, and never with a value that could pass for a real result, such as `-1` or an empty string. Say in the signature or its documentation if the function changes its arguments, does I/O, or can block.
+Return one predictable shape. Use an empty list for "no results", not null in some cases and a list in others. Signal failure the way the language and codebase already do. Avoid a value that could pass for a real result, such as `-1` or an empty string, unless that is the established convention there; then document it. Say in the signature or its documentation if the function changes its arguments, does I/O, or can block.
 
 ## Delegate to familiar tools
 

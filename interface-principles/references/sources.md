@@ -30,7 +30,13 @@ This skill is an original synthesis based on the interface chapter and related m
 ## Modern application
 
 - The stdout and stderr separation applies to any CLI intended for scripting.
-- "Make function calls clear at the call site" is this skill's own guidance. No source on language-level APIs was inspected for it.
+- "Make function calls clear at the call site" draws on these sources, searched for relevant passages on 2026-12-28, not read in full:
+  - Abseil, [Tip of the Week 94](https://abseil.io/tips/94), and Microsoft, [Parameter Design](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/parameter-design): enums instead of boolean parameters. Microsoft allows a boolean for constructor parameters with truly two states.
+  - Google, [AIP-140](https://google.aip.dev/140): units in names. It covers API fields; applying it to parameters is this skill's extension.
+  - Google, [Go Best Practices](https://google.github.io/styleguide/go/best-practices.html): adjacent parameters of the same type are easy to confuse. It suggests splitting the function. The [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/type-safety.html) support distinct types.
+  - Microsoft, [Guidelines for Collections](https://learn.microsoft.com/en-us/dotnet/standard/design-guidelines/guidelines-for-collections): return an empty collection, not null.
+  - Google, [Go Style Decisions](https://google.github.io/styleguide/go/decisions): the risk of in-band error values such as `-1`, which it notes are common in C.
+  - Not taken from a source: safe defaults, few required parameters, and stating I/O or blocking.
 - The non-interactive path rule is an application of the book's scriptability guidance to modern tools.
 
 ## Scope note (moved from SKILL.md)

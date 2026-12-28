@@ -23,6 +23,7 @@ This skill is an original synthesis based on the configuration chapter of Raymon
 
 ## Modern application
 
-- The skill's precedence list departs from the book's: it treats the environment as one source, because a process receives it merged, and adds built-in defaults and project files. The credential guidance is also this skill's addition.
+- The skill's precedence list departs from the book's: it treats the environment as one source, because a process receives it merged, and adds built-in defaults and project files. The result matches the order in the [Command Line Interface Guidelines](https://clig.dev/) (relevant passages read 2026-12-28).
+- The credential guidance follows OWASP's [Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html), which advises against environment variables for secrets where feasible, and clig.dev, which warns against secrets in flags and environment variables. [The Twelve-Factor App](https://12factor.net/config) differs: it stores deployment config in environment variables.
 - The lifetime-based placement rule is applied to any settings system, including cloud deployment variables and secret stores.
 - The emphasis on fewer settings is a design judgment applied to modern tools. The book does not set a maximum number of options.

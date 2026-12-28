@@ -21,5 +21,6 @@ None. No book was inspected for this skill.
 
 ## Modern application
 
+- The "unconfirmed risk" list and the rule for consumers outside the repository are this skill's own guidance, not taken from the procedures above.
 - The rule to read callers and the code a change touches applies to any language.
 - The round limit and rule against approval-by-timeout apply to automated review loops as well as human review.

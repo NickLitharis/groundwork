@@ -23,5 +23,9 @@ This skill is an original synthesis of the transparency and repair material in t
 ## Modern application
 
 - Failure-noise guidance applies to services and libraries alike. Its relation to retries, timeouts, and recovery is not covered here.
-- "Let a running program show its state" is this skill's own guidance, extending the Rule of Transparency. Its advice on status commands, log content, and identifiers was not taken from an inspected source.
+- "Let a running program show its state" extends the Rule of Transparency. These sources were searched for relevant passages on 2026-12-28, not read in full:
+  - Google, *Site Reliability Engineering*, [Effective Troubleshooting](https://sre.google/sre-book/effective-troubleshooting/): exposing current state, adjustable log verbosity, and a request identifier shared across components.
+  - OWASP, [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): recording the reason for a result, data to leave out (including session identifiers and access tokens), and log injection.
+  - [Command Line Interface Guidelines](https://clig.dev/): developer detail only in verbose mode.
+  - Not taken from a source: the list of questions a program should answer, the rule that showing state must not change it, and scaling the effort to the program.
 - Inspectability is applied to logs, traces, and stored state as one design concern. The book does not discuss specific observability products.

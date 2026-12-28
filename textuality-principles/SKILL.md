@@ -25,7 +25,7 @@ Use one convention for delimiters, escaping, comments, and versioning across a f
 
 Use an existing format, such as JSON or CSV, and its standard library before inventing one. Do not build or split such formats by hand: a comma or quote inside a value will break the result.
 
-State the character encoding and use UTF-8 unless a consumer requires something else. Name it explicitly when reading and writing, because the platform default can differ between machines. For line-based formats, state the line ending and accept both LF and CRLF when reading, unless the format forbids it. Reject invalid bytes with an error that gives their position, rather than silently replacing them.
+State the character encoding and use UTF-8 unless a consumer requires something else. Name it explicitly when reading and writing, because the platform default can differ between machines. For line-based formats, state the line ending and accept both LF and CRLF when reading, unless the format forbids it. Reject invalid bytes in data you store or process, with an error that gives their position. When the output is only for display, a visible replacement character is acceptable. Never drop invalid bytes silently.
 
 ## Watch for these failure modes
 

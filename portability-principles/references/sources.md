@@ -22,6 +22,7 @@ This skill is an original synthesis based on the opening of the portability chap
 
 ## Modern application
 
+- The book expects small tools to outlive their plans. Limiting that to portable choices that cost about the same is this skill's own judgment.
 - Isolating platform code behind a named boundary is an application of the chapter's principle to modern build and deployment targets.
 
 ## Scope note (moved from SKILL.md)

@@ -21,4 +21,10 @@ This skill is an original synthesis based on the textuality chapter of Raymond's
 ## Modern application
 
 - The skill applies to logs, configuration, API payloads, and stored data alike.
-- Delimiter, escaping, encoding, line-ending, and existing-format advice is an application of general format-design practice, not a claim from the chapter.
+- Delimiter, escaping, and existing-format advice is an application of general format-design practice, not a claim from the chapter.
+- The encoding and line-ending advice draws on these sources, searched for relevant passages on 2026-12-28, not read in full:
+  - [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259): UTF-8 is required for JSON exchanged between open systems.
+  - [PEP 597](https://peps.python.org/pep-0597/): relying on the default encoding is a common mistake.
+  - [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629): decoders must protect against invalid UTF-8 sequences.
+  - [Unicode TR36](https://www.unicode.org/reports/tr36/tr36-15.html): stop with an error or substitute a visible replacement. Choosing between them by stored or displayed data is this skill's judgment.
+  - [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180): CSV quoting and CRLF records, with advice to be liberal when reading. Accepting LF as well is this skill's application.

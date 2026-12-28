@@ -22,7 +22,7 @@ In code, a failure should keep its origin. The error should name the step that f
 
 Decide what someone will need to ask while the program runs: what it is doing now, what it did last, which settings it is using, and why it is waiting. Give each question a cheap way to be answered, such as a verbose flag, a status command, or a readable state dump. Showing state must not change it.
 
-Log events that explain a decision or a change of state, with the identifiers needed to follow one piece of work from start to finish. Record the reason, not only the outcome: "skipped order 812: already shipped" is more useful than "skipped". Leave out secrets and personal data. Keep routine detail off by default, so that important lines stay visible.
+Log events that explain a decision or a change of state, with the identifiers needed to follow one piece of work from start to finish. Record the reason, not only the outcome: "skipped order 812: already shipped" is more useful than "skipped". Use a request or job ID as the identifier, never a session ID or access token. Leave out secrets and personal data. Escape line breaks and control characters in logged values, or use a structured format whose library does it, because a user-supplied value with a line break can fake a log entry. Keep routine detail off by default, so that important lines stay visible.
 
 Match this to the program. A short script may need only a clear error and a verbose flag.
 
