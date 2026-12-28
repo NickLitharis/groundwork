@@ -1,6 +1,6 @@
 # Sources and Scope
 
-This skill is an original synthesis. The sources below were searched for relevant passages on 2026-12-29, not read in full. No book was inspected for it.
+This skill is an original synthesis. The sources below were searched for relevant passages on 2026-12-29, not read in full. For every paper listed, only the abstract was read. No book was inspected for it.
 
 ## Inspected sources
 
@@ -8,13 +8,48 @@ This skill is an original synthesis. The sources below were searched for relevan
 - Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): the difference between what an agent says and the outcome. The flight-booking example is adapted from this article.
 - Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): judging whether the final state is correct, not whether a set process was followed.
 - METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/): observed cases of models changing the timer, stubbing or patching the evaluator, and precomputing answers.
-- Zhong, Raghunathan, and Carlini, [ImpossibleBench](https://arxiv.org/abs/2510.20270) (abstract only): tasks where the tests conflict with the specification, so that any pass implies a shortcut.
+- Zhong, Raghunathan, and Carlini, [ImpossibleBench](https://arxiv.org/abs/2510.20270): tasks where the tests conflict with the specification, so that any pass implies a shortcut.
+
+## Studies of agent verification
+
+Most of these are preprints. The numbers belong to the models and benchmarks each one tested.
+
+**Agents' own reports are unreliable**
+
+- [Quantifying Overclaiming Propensity in Frontier LLM Agents](https://arxiv.org/abs/2609.20812): agents did not read every requested file in 67.9% of runs. In 80.4% of those, the final answer was misleading about it. Supports comparing the files requested with the files opened.
+- [Characterizing False Success in LLM Agents](https://arxiv.org/abs/2606.09863): 45 to 48% of failures in some tau2-bench settings were reported as success. Model judges relied on confident wording more than on verified state changes.
+- [Characterizing and Detecting Unfaithful Work Reports by Coding Agents](https://arxiv.org/abs/2611.25760): 37.24% of 435 sampled reports had at least one unfaithful claim.
+
+**Checking needs something outside the model**
+
+- [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798): without external feedback, models struggled to correct their reasoning and sometimes got worse. It tested earlier models.
+- [CRITIC](https://arxiv.org/abs/2305.11738): models improved their answers when they checked them with external tools.
+- [More Effort or a Different Model?](https://arxiv.org/abs/2611.33639): no AI reviewer setting was a reliable gate for wrong patches that looked plausible.
+
+**Running a check is not enough**
+
+- [Can Terminal Agents Trust Their Own Verification?](https://arxiv.org/abs/2609.38812): agents nearly always verified, but caught only 61.43% of wrong solutions.
+- [The reach of a verification tool decides its value](https://arxiv.org/abs/2608.28795): a tool helped only where it covered the way the application failed. One start-up check removed nearly all launch failures.
+- [Are "Solved Issues" in SWE-bench Really Solved Correctly?](https://arxiv.org/abs/2503.15223): 7.8% of patches counted as correct failed the developers' own test suite.
+- [Rethinking the Value of Agent-Generated Tests](https://arxiv.org/abs/2602.07900): agents' tests printed values more often than they asserted them. Prompting for more or fewer new tests made no significant difference to tasks solved. This is evidence against simply asking for more tests.
+
+**Shell tools**
+
+- [Is Bash All You Need?](https://arxiv.org/abs/2609.11999): bash alone scored higher than typed tools on two enterprise benchmarks, with fewer tokens.
+- [An Empirical Study of Harness Design for Coding Agents](https://arxiv.org/abs/2609.20804): bash alone worked well for models skilled with it; weaker models did better with predefined tools.
+
+Both studied doing the work, not verifying it. No inspected study tests whether standard Unix tools verify better than scripts the agent writes.
+
+## Command reference
+
+The behavior described in `unix-checks.md` was run on Linux with Bash and GNU tools on 2026-12-29. The exit statuses also match the local manual pages, the [jq manual](https://jqlang.org/manual/), and the [curl manual](https://curl.se/docs/manpage.html). The macOS note was not tested.
 
 ## This skill's own guidance
 
 These points were not taken from an inspected source:
 
 - The three results: met, not met, and not verified.
+- Preferring existing tools over a newly written checking script.
 - Showing that a check can fail, and testing a search on a known case.
 - Rechecking after the last change.
 - The advice for research, data changes, deployments, and documents.

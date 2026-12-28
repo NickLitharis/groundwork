@@ -205,7 +205,7 @@ Unix philosophy contributes cohesion, composition, and measurement without requi
 | Portability | [Sources and limits](portability-principles/references/sources.md). |
 | Communication | [Sources and limits](communication-principles/references/sources.md). |
 | Review | [Sources and limits](review-principles/references/sources.md). |
-| Verification | [Sources and limits](verification-principles/references/sources.md). |
+| Verification | [Unix checks](verification-principles/references/unix-checks.md) and [sources and limits](verification-principles/references/sources.md). |
 | Debt | [Sources and limits](debt-principles/references/sources.md). |
 | UI design | [Sources and limits](ui-design-principles/references/sources.md), including the WCAG and Nielsen Norman sources checked for the accessibility floors. |
 | Collection plan (book sources) | [Source registry](source-registry.md), with verification method and status for each source. |

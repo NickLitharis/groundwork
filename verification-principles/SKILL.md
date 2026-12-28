@@ -1,11 +1,11 @@
 ---
 name: verification-principles
-description: Use when deciding whether an agent's work is really done, before claiming completion or accepting a subagent's report. Matches each requirement to evidence and looks for shortcuts. Not test design or code quality review.
+description: Use when deciding whether an agent's work is really done, before claiming completion or accepting a subagent's report. Matches each requirement to evidence from system tools and looks for shortcuts. Not test design or code review.
 ---
 
 # Prove the work is done
 
-An agent stops when the work looks done. Whether it is done is a separate question, and it needs evidence from the result itself. Use this for your own work before you report it, and for another agent's work before you accept it.
+An agent stops when the work looks done. Whether it is done is a separate question, and it needs evidence from the result itself. Get that evidence from a tool that can say no, not from rereading your own work. Use this for your own work before you report it, and for another agent's work before you accept it.
 
 ## Match every requirement to evidence
 
@@ -19,11 +19,33 @@ A summary is a claim. "The flight is booked" is not a booking; the record in the
 
 Treat a subagent's "done" the same way. Inspect what it produced, and rerun the check that matters most. Evidence is about the version that was checked: if the work changed afterwards, run the check again.
 
+## Let system tools be the witness
+
+Your own judgment that the work is right is not evidence, and neither is another model's approval. Run a program and use its exit status and output. If you have a shell, use it; if you cannot run anything, mark the requirement not verified.
+
+Prefer small tools that already exist over a checking script you write yourself, because a new script can repeat your own mistake. Each question has a plain tool:
+
+| Question | Tool |
+|---|---|
+| Did only the intended files change? | `git status --short`, `git diff --stat` |
+| Are two results the same? | `cmp`, `diff` |
+| Was every item handled? | `comm` on two sorted lists, `wc -l` |
+| Is the old text gone, or the new text there? | `grep` |
+| Is this data valid, and is the value right? | `jq -e`, or the format's own parser |
+| Did untouched files stay untouched? | `sha256sum`, then `sha256sum -c` |
+| Is the service answering? | `curl -f` |
+
+Use the project's own test, type check, and build commands first, where they exist. Write a script only for a question no existing tool answers.
+
+Make each check decide, not just print. A command that prints a value still leaves you to judge it; a comparison with the expected value passes or fails. Keep the command, its exit status, and the lines that matter as the evidence.
+
+Choose a check that reaches the way the work could fail. A build proves that it compiles, not that the page is usable. For tested commands and the ways they mislead, see [Unix checks](references/unix-checks.md).
+
 ## Make sure the check can fail
 
 A check that cannot fail proves nothing. Before you rely on one, show that it catches the problem: run it on the state before the fix, or on a copy with the fault put back. Never break live data or shared state to do this.
 
-Confirm that the check covered what you think it did. No tests selected, no files matched, a skipped step, or an ignored exit status can all look like success. A search that finds nothing may only have used the wrong words, so test it on a case you know exists.
+Confirm that the check covered what you think it did. No tests selected, no files matched, a skipped step, or an ignored exit status can all look like success. In a shell pipeline, the exit status is normally that of the last command, so `run-tests | tail` can succeed when the tests failed; use `set -o pipefail` in Bash. A search that finds nothing may only have used the wrong words, so test it on a case you know exists.
 
 ## Look for shortcuts
 
@@ -40,6 +62,7 @@ When you find one, the requirement is not met, even though the check passes. If 
 ## Verify work that is not code
 
 - **Research:** open each cited source and confirm that it says what is claimed. Separate what was read from what was inferred.
+- **Reading or reviewing many files:** compare the list of files requested with the list actually opened. Report any that were not.
 - **File or data changes:** compare before and after, count what changed, and confirm that nothing else did.
 - **Deployments and external actions:** read the state back from the target system. A command that was accepted may not have taken effect.
 - **Documents:** check names, numbers, links, and commands against their source.
@@ -59,7 +82,7 @@ State what was checked, how, and what it showed. Then list what is not met and w
 The request is "add CSV export, and keep the JSON export unchanged." The agent reports that all tests pass.
 
 - **CSV export:** run it on a record with a comma, a quote, and a non-English name, then read the file back with a CSV parser. Result: met.
-- **JSON unchanged:** compare output from before and after on the same data. The diff shows one renamed field, and the JSON test was edited to expect it. Result: not met, although every test passes.
+- **JSON unchanged:** save the output from before and after on the same data and run `diff`. It exits 1 and shows one renamed field, and the JSON test was edited to expect it. Result: not met, although every test passes.
 - **Large exports:** no large dataset was available. Result: not verified, and the report says so.
 
 ## Watch for these failure modes
@@ -67,6 +90,8 @@ The request is "add CSV export, and keep the JSON export unchanged." The agent r
 - Reporting success from a plan, a summary, or an exit message.
 - A requirement dropped without being mentioned.
 - A check that passes because it ran on nothing.
+- Rereading the work and calling that verification.
+- Another model's approval used as the only evidence.
 - Evidence collected before the last change.
 - "Should work" in place of a result.
 - Endless checking of low-risk work.
