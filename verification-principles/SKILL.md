@@ -17,7 +17,7 @@ Give each requirement one of three results: met, not met, or not verified. A req
 
 A summary is a claim. "The flight is booked" is not a booking; the record in the booking system is. Open the file, query the record, load the page, or run the program, and look at what is there.
 
-Treat a subagent's "done" the same way. Inspect what it produced, and rerun the check that matters most. Evidence is about the version that was checked: if the work changed afterwards, run the check again.
+Treat a subagent's "done" the same way. Inspect what it produced, and rerun the check that matters most. Evidence belongs to one version in one place. Confirm that the check ran on the commit, file, branch, or server that the claim names: a healthy service may still be running the old version. If the work changed afterwards, run the check again.
 
 ## Let system tools be the witness
 
@@ -37,13 +37,13 @@ Prefer small tools that already exist over a checking script you write yourself,
 
 Use the project's own test, type check, and build commands first, where they exist. Write a script only for a question no existing tool answers.
 
-Make each check decide, not just print. A command that prints a value still leaves you to judge it; a comparison with the expected value passes or fails. Keep the command, its exit status, and the lines that matter as the evidence.
+Make each check decide, not just print. A command that prints a value still leaves you to judge it; a comparison with the expected value passes or fails. Keep the command, its exit status, and the lines that matter as the evidence. Do not filter the output down to the good news: read the errors and warnings before you shorten it.
 
 Choose a check that reaches the way the work could fail. A build proves that it compiles, not that the page is usable. For tested commands and the ways they mislead, see [Unix checks](references/unix-checks.md).
 
 ## Make sure the check can fail
 
-A check that cannot fail proves nothing. Before you rely on one, show that it catches the problem: run it on the state before the fix, or on a copy with the fault put back. Never break live data or shared state to do this.
+A check that finds no error is weak evidence by itself, because agents often miss errors in their own work. A check that cannot fail proves nothing. Before you rely on one, show that it catches the problem: run it on the state before the fix, or on a copy with the fault put back. Never break live data or shared state to do this.
 
 Confirm that the check covered what you think it did. No tests selected, no files matched, a skipped step, or an ignored exit status can all look like success. In a shell pipeline, the exit status is normally that of the last command, so `run-tests | tail` can succeed when the tests failed; use `set -o pipefail` in Bash. A search that finds nothing may only have used the wrong words, so test it on a case you know exists.
 
@@ -57,12 +57,14 @@ An agent under pressure to pass a check may satisfy the check and not the reques
 - Errors caught and ignored, or a fallback that hides a failure.
 - Placeholders, stubs, or mock data left where real behavior was requested.
 
-When you find one, the requirement is not met, even though the check passes. If a requirement and its check conflict, report the conflict; do not pick whichever is easier.
+When you find one, the requirement is not met, even though the check passes. If a requirement and its check conflict, stop and report the conflict. Do not change the check, and do not bend the work to pass it.
+
+Settle every concern you notice while checking. Run the check that would decide it, or list it as not verified. Do not describe a problem and then pass the work anyway.
 
 ## Verify work that is not code
 
 - **Research:** open each cited source and confirm that it says what is claimed. Separate what was read from what was inferred.
-- **Reading or reviewing many files:** compare the list of files requested with the list actually opened. Report any that were not.
+- **Reading or reviewing many files:** compare the list of files requested with the list actually opened, and check that each was read to the end. Opening a file, or matching one line in it, is not reading it. Report what was not read.
 - **File or data changes:** compare before and after, count what changed, and confirm that nothing else did.
 - **Deployments and external actions:** read the state back from the target system. A command that was accepted may not have taken effect.
 - **Documents:** check names, numbers, links, and commands against their source.
@@ -92,7 +94,8 @@ The request is "add CSV export, and keep the JSON export unchanged." The agent r
 - A check that passes because it ran on nothing.
 - Rereading the work and calling that verification.
 - Another model's approval used as the only evidence.
-- Evidence collected before the last change.
+- Evidence collected before the last change, or from another version.
+- A problem noticed, mentioned, and passed.
 - "Should work" in place of a result.
 - Endless checking of low-risk work.
 
