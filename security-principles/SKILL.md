@@ -45,7 +45,7 @@ Consider a dependency a trust input: scope review to what is being introduced or
 
 Check authorization at the enforcement boundary and across alternate paths; test both allowed and denied cases, including resource/tenant ownership and invalid or unavailable policy where applicable. Check validation at the trusted layer, restrictive defaults, secret handling in logs/errors, and the distinct value of any additional layer. For stateful business operations, test all-or-nothing behavior or the explicitly designed recovery path.
 
-Use applicable, current requirements rather than treating a standard as universal. OWASP ASVS is scoped to web applications and web services. NIST SSDF is secure-development lifecycle guidance, not a runtime application-control catalog. Before citing a standard, check its current version and whether it is final or a draft, and say which one you used. If you cannot check, say so. Neither prescribes arbitrary identical controls across web, embedded, native, safety-critical, or local software.
+Use applicable, current requirements rather than treating a standard as universal. OWASP ASVS is scoped to web applications and web services. NIST SSDF is secure-development lifecycle guidance, not a runtime application-control catalog. Neither prescribes arbitrary identical controls across web, embedded, native, safety-critical, or local software. Before citing a standard, check its current version and whether it is final or a draft, and say which one you used. If you cannot check, say so.
 
 ## Decision examples
 
