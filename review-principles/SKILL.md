@@ -18,7 +18,7 @@ A finding states an input or situation and the wrong result it produces: "when t
 
 ## Read beyond the diff
 
-Before you judge a change, read its callers and the tests that cover the changed code. A broken caller in the repository is a finding only with the caller's file and line. For a consumer outside the repository, cite the contract the change violates, such as a published schema, API documentation, or a rejection log. If you did not read a caller, list it as unchecked in the verdict, so the author knows where the review stopped. A fix applied in one caller while a shared function stays broken is a finding. Proving that a change is safe outside its diff is covered by [evolution-principles](../evolution-principles/SKILL.md).
+Before you judge a change, read its callers and the tests that cover the changed code. A broken caller in the repository is a finding only with the caller's file and line. For a consumer outside the repository, cite the contract the change violates, such as a published schema, API documentation, or a rejection log. If you did not read a caller, list it as unchecked in the verdict, so the author knows where the review stopped. A fix applied in one caller while a shared function stays broken is a finding. To judge whether a change is safe outside its diff, find the one or two facts its safety depends on and check those.
 
 ## Judge scale against the stated load
 
@@ -53,4 +53,4 @@ Write in plain sentences. Explain a technical term the first time it appears. Le
 - A reviewer that edits the code while reviewing it.
 - Unbounded loops that end only when someone gives up.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [testing](../testing-principles/SKILL.md) for whether tests protect a behavior, [debugging](../debugging-principles/SKILL.md) for finding a cause, [security](../security-principles/SKILL.md) for trust boundaries, [engineering](../engineering-principles/SKILL.md) for the design a review is judging.
+For the scope and limits of the sources, see [sources](references/sources.md).

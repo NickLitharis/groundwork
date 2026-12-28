@@ -27,4 +27,4 @@ Prefer data-driven logic where the program's behavior can be changed by editing 
 - Users depending on undocumented corner cases of the language.
 - Generated files edited by hand, with no record of which edits were intended.
 - A minilanguage with no error messages that point to the offending input.
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [textuality](../textuality-principles/SKILL.md) for the format of the data, [configuration](../configuration-principles/SKILL.md) for settings a user controls, [security](../security-principles/SKILL.md) for trust boundaries around executable input, including embedded execution.
+For the scope and limits of the sources, see [sources](references/sources.md).

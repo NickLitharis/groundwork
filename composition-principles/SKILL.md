@@ -16,7 +16,7 @@ Build components to be connected to other components. The standard streams conve
 
 Use the least coupled mechanism that handles the work:
 
-- **Shellout or pipeline**: one-way data flow, with no protocol during execution. Lowest coupling. Prefer it when the input is known in advance and the output is the result. Pass untrusted values as an argument list, never inside a shell string; see [security](../security-principles/SKILL.md).
+- **Shellout or pipeline**: one-way data flow, with no protocol during execution. Lowest coupling. Prefer it when the input is known in advance and the output is the result. Pass untrusted values as an argument list, never inside a shell string, and stop a value that starts with `-` from being read as an option.
 - **Wrapper**: a thin layer that calls another program with fixed arguments to change its behavior. Use it to hide a complicated invocation, not to add logic.
 - **Interactive slave process**: two-way exchange through a child process's standard streams. Both sides need a state machine to avoid deadlocks and races. This is harder to test and debug than a shellout. Use it only when the protocol is trivially simple, or when the child speaks a proper application protocol.
 - **Client and server over a protocol**: separates responsibilities and lets each side change independently, at the cost of a defined protocol and handling of network failure. Splitting an application into a client and server can hold complexity down, because each side keeps its own responsibilities.
@@ -40,4 +40,4 @@ On one host, temporary files, sockets, and shared memory can move much the same 
 - Wrappers that grow logic until they are a second implementation.
 - Mixing data exchange and control flow in one channel, so neither can be reasoned about separately.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [unix-philosophy](../unix-philosophy-principles/SKILL.md) for component responsibilities, [textuality](../textuality-principles/SKILL.md) for the data that moves, [reliability](../reliability-principles/SKILL.md) for timeouts and partial failure across processes.
+For the scope and limits of the sources, see [sources](references/sources.md).

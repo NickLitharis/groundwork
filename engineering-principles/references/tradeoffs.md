@@ -2,7 +2,7 @@
 
 Start from requirements and concrete costs. Identify the simplest candidate, the risk it leaves exposed, and whether additional structure actually reduces that risk. Explain only the tradeoff that changes the decision.
 
-This reference covers three design conflicts that belong to engineering. Other conflicts are owned by their skills: refactoring versus behavior change by [evolution-principles](../../evolution-principles/SKILL.md), silence versus observability by [communication-principles](../../communication-principles/SKILL.md) and [transparency-principles](../../transparency-principles/SKILL.md), retries versus fail-fast by [reliability-principles](../../reliability-principles/SKILL.md), composition versus process boundaries by [composition-principles](../../composition-principles/SKILL.md), and simplicity versus performance by [performance-principles](../../performance-principles/SKILL.md).
+This reference covers three common design conflicts.
 
 ## DRY versus independent change
 

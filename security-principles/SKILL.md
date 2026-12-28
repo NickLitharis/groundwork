@@ -5,7 +5,7 @@ description: Use when changing authentication, authorization, trust boundaries, 
 
 # Make security controls match the threat and boundary
 
-Use this when a change can expose assets or grant authority. For a small change with no relevant trust boundary, do not add ceremonial threat-model paperwork. This skill complements existing secure-development and specialist review workflows; it does not replace them or require loading every principles skill.
+Use this when a change can expose assets or grant authority. For a small change with no relevant trust boundary, do not add ceremonial threat-model paperwork. This skill complements existing secure-development and specialist review workflows; it does not replace them.
 
 ## Model the relevant decision
 

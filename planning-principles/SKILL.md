@@ -34,8 +34,8 @@ Define the smallest coherent outcome that satisfies the actual need. Investigate
 
 - For a bug, bound investigation before promising a fix: gather relevant observations, state competing hypotheses, and define what evidence would confirm, reject, or change the approach. Plan how diagnosis and recovery will be accepted, not only the happy path.
 - Discover the repository’s actual commands, prerequisites, and CI checks before scheduling work. Reuse them; when meaningful verification is unavailable, say why and choose proportionate evidence rather than inventing tools or silently skipping risk.
-- Identify generated artifacts and their source before planning edits; generation rules are owned by [minilanguage-generation-principles](../minilanguage-generation-principles/SKILL.md).
-- Include documentation work only when it materially helps the affected audience; organization rules are owned by [documentation-principles](../documentation-principles/SKILL.md).
+- Identify generated artifacts and their source before planning edits. Plan the change in the source and a regeneration step, never a hand edit of the output.
+- Include documentation work only when it materially helps the affected audience, and name that audience and what it needs to do.
 - Before adopting a reuse candidate, assess fit, documentation, license, support, integration, updates, and exit cost. Compare only credible options; do not turn planning into speculative procurement or default package installation.
 
 For examples and decision checks, see [Planning foundations](references/chapter-foundations.md) when relevant.
@@ -43,7 +43,7 @@ For examples and decision checks, see [Planning foundations](references/chapter-
 
 ## Complexity and performance decisions
 
-Simplify the design, not the commitment. Changing an agreed outcome or a chosen feature is a scope decision, not a simplification, so record it as one. How to reduce implementation complexity is owned by [engineering-principles](../engineering-principles/SKILL.md); how to measure and stop optimization is owned by [performance-principles](../performance-principles/SKILL.md).
+Simplify the design, not the commitment. Changing an agreed outcome or a chosen feature is a scope decision, not a simplification, so record it as one. When performance matters, plan a baseline measurement, a target, and the point at which optimization stops.
 
 ## Practical tradeoffs
 
@@ -65,6 +65,5 @@ For substantial work, provide a concise scope and plan containing:
 
 Omit irrelevant sections for small work. Persist the plan only when requested or useful for coordination and continuity; do not require a PLAN.md for every task. Avoid principle scores and boilerplate reports.
 
-Keep code-design guidance in the companion engineering-principles skill; this skill owns deciding the work and its sequence, not a second implementation rulebook.
-Use engineering-principles for implementation design; route focused diagnosis, testing, safe evolution, reliability, or security concerns to debugging-principles, testing-principles, evolution-principles, reliability-principles, or security-principles as needed. Planning decides what work and evidence are needed; it does not replace those specialist workflows.
+This skill decides the work, its sequence, and the evidence needed. It does not prescribe code design.
 

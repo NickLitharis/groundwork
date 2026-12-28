@@ -11,7 +11,7 @@ This skill was extracted from practitioner review procedures, not from a book. I
 
 ## Book-derived principles
 
-None. No book was inspected for this skill. The suite's other skills cite books; this one does not.
+None. No book was inspected for this skill.
 
 ## Limits and dated claims
 

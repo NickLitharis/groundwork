@@ -15,15 +15,15 @@ Build the smallest correct solution that remains understandable and safe to chan
 4. **Verify the promised behavior.** Use the narrowest meaningful test or executable scenario, including relevant failure paths. Inspect what actually ran; an empty test selection proves nothing. Passing tests are evidence for the assertions and paths they exercise, not proof of all correctness or compatibility.
 5. **Finish the change.** Update affected callers, contracts, and documentation. Remove code made obsolete by this change. Report the result, verification, and any remaining limitation briefly; explain a principle only when it materially influenced a decision.
 
-Scale this loop to risk: a local rename needs little ceremony; a shared API or persisted-data change needs consumer and migration evidence. Do not manufacture design documents or a specialist chain for routine edits.
+Scale this loop to risk: a local rename needs little ceremony; a shared API or persisted-data change needs consumer and migration evidence. Do not manufacture design documents for routine edits.
 
 ## Debugging and repository workflow
 
-Diagnose failures with [debugging-principles](../debugging-principles/SKILL.md), not by guesswork in the code.
+Diagnose a failure before changing code: keep the original error, list plausible causes, and run the check that would tell them apart. Change one thing at a time.
 
 Use the repository's existing build, test, run, and generation entry points. Read their documented prerequisites and invoke the same commands humans and CI use; do not add a second toolchain or require Make where the repository has another suitable interface. A test command with no matching tests is no proof.
 
-Update affected documentation as part of the change, following [documentation-principles](../documentation-principles/SKILL.md).
+Update affected documentation in the same change, so it describes current behavior.
 
 ## Design principles
 
@@ -45,13 +45,13 @@ Distinguish essential complexity (required by the problem), optional complexity 
 
 ### Module boundaries
 
-Module boundaries, depth, and information hiding are owned by [modularity-principles](../modularity-principles/SKILL.md). Apply that skill when deciding where a boundary belongs. This skill adds one constraint: an interface should be no more general than its current callers justify, because guessed future needs burden present callers.
+Place a boundary where it hides a decision that could change, such as a storage format or an algorithm. A layer that only forwards its arguments adds cost without benefit. An interface should be no more general than its current callers justify, because guessed future needs burden present callers.
 
 ### Abstraction and DRY
 
 DRY means one authoritative representation of a piece of knowledge, not eliminating every similar-looking sequence. Share logic when callers express the same rule and should evolve together. Keep superficially similar code separate when it belongs to different concepts or lifecycles.
 
-Generated files are owned by [minilanguage-generation-principles](../minilanguage-generation-principles/SKILL.md): edit the source and regenerate, never the output.
+For generated files, edit the source and regenerate, never the output.
 
 Before extracting, identify the shared contract, the expected reasons for change, and the complexity the abstraction removes. Do not use a numerical repetition threshold as proof. A little duplication can cost less than the wrong coupling.
 
@@ -77,16 +77,11 @@ Follow repository conventions unless they cause a concrete problem. Function siz
 
 Reuse a maintained, appropriate library for difficult established capabilities, especially cryptography and protocol handling. Evaluate fit, security, license, compatibility, operational cost, and dependency weight. Do not add a dependency for a trivial operation already served by the language or repository.
 
-Performance measurement and optimization are owned by [performance-principles](../performance-principles/SKILL.md). This skill keeps one constraint: a stated latency or memory requirement is a contract, and simplicity does not justify breaking it.
+Measure before optimizing, and keep the clear implementation until a measurement or a target justifies another. A stated latency or memory requirement is a contract, and simplicity does not justify breaking it.
 
-## Other skills' ground
+## Interface style
 
-- Module boundaries and interface depth: [modularity-principles](../modularity-principles/SKILL.md).
-- Unix design rules, composition, and CLI and config conventions: [unix-philosophy](../unix-philosophy-principles/SKILL.md), [composition](../composition-principles/SKILL.md), [interface](../interface-principles/SKILL.md), [configuration](../configuration-principles/SKILL.md).
-- Visibility and failure reporting: [transparency](../transparency-principles/SKILL.md).
-- Behavior-preserving change and compatibility: [evolution](../evolution-principles/SKILL.md). Test design: [testing](../testing-principles/SKILL.md).
-
-Read those skills when their concern is the deciding factor. Choose the interface style by its human and machine consumers, not by tradition, and follow the simplest style that meets the contract.
+Choose the interface style by its human and machine consumers, not by tradition, and follow the simplest style that meets the contract.
 
 ## Final decision check
 

@@ -33,4 +33,4 @@ A marker is for a deliberate, bounded simplification. Ordinary notes, reminders 
 - Markers used as a general TODO list, so real deferrals are lost among trivial notes.
 - Treating a recorded shortcut as permission to ignore the limit.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [engineering](../engineering-principles/SKILL.md) for whether a shortcut is justified, [planning](../planning-principles/SKILL.md) for scheduling deferred work, [performance](../performance-principles/SKILL.md) for measuring whether a ceiling has been reached, [documentation](../documentation-principles/SKILL.md) for keeping the ledger readable.
+For the scope and limits of the sources, see [sources](references/sources.md).

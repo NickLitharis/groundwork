@@ -21,7 +21,7 @@ Each form has a different job. Put content in the form that matches the reader's
 
 ## Make reference complete
 
-For Unix tools, the manual page remains the most important form of reference documentation. Treat the reference for each command, function, or endpoint as a required deliverable, not an optional extra. Its content should include defaults, error conditions, and units. Writing an interface description before coding it is owned by [modularity-principles](../modularity-principles/SKILL.md).
+For Unix tools, the manual page remains the most important form of reference documentation. Treat the reference for each command, function, or endpoint as a required deliverable, not an optional extra. Its content should include defaults, error conditions, and units.
 
 ## Write explanations that show the mechanism
 
@@ -45,4 +45,4 @@ A project's agent instructions file (such as a CLAUDE.md) should contain what an
 - Documentation that describes intended behavior rather than actual behavior.
 - Documentation maintained separately from the code, so it drifts.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [interface](../interface-principles/SKILL.md) for the interface being documented, [evolution](../evolution-principles/SKILL.md) for documentation of changing contracts, [testing](../testing-principles/SKILL.md) for checking that examples still work.
+For the scope and limits of the sources, see [sources](references/sources.md).

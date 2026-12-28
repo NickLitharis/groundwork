@@ -17,7 +17,7 @@ Prefer open standards and widely implemented specifications over vendor-specific
 
 ## Make the cheap portable choice, even in small tools
 
-Small tools are often kept longer than planned. When the portable choice costs about the same, take it: accept a path instead of hard-coding one, use the standard library's path and encoding functions, and state the platform you assume. Do not add platform layers, fallbacks, or test matrices for platforms nobody has asked for; [engineering-principles](../engineering-principles/SKILL.md) covers building only for current requirements.
+Small tools are often kept longer than planned. When the portable choice costs about the same, take it: accept a path instead of hard-coding one, use the standard library's path and encoding functions, and state the platform you assume. Do not add platform layers, fallbacks, or test matrices for platforms nobody has asked for.
 
 ## Isolate what cannot be portable
 
@@ -30,4 +30,4 @@ Some code must depend on a platform. Keep those dependencies in a small, named p
 - Platform-specific code spread across the codebase instead of isolated.
 - Choices of perishable technologies that were made for convenience and now block a change.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [configuration](../configuration-principles/SKILL.md) for platform-dependent settings, [modularity](../modularity-principles/SKILL.md) for isolating platform code behind an interface, [evolution](../evolution-principles/SKILL.md) for changes to dependencies.
+For the scope and limits of the sources, see [sources](references/sources.md).

@@ -15,7 +15,7 @@ Put diagnostic detail where it can be found when needed, rather than in the main
 
 ## Report failures early and plainly
 
-In a report to the user, name the step that failed, say what was not done, and say what state the failure left, if the user has to clean it up. Do not describe a partial result as a success. The point is what the user reads, not how the code handles errors; for that, see [transparency-principles](../transparency-principles/SKILL.md).
+In a report to the user, name the step that failed, say what was not done, and say what state the failure left, if the user has to clean it up. Do not describe a partial result as a success. The point is what the user reads, not how the code handles errors.
 
 If a step was skipped, say so. If a result could not be verified, say that instead of implying it was checked. Use the same plain wording for good and bad outcomes so the user can tell them apart at a glance.
 
@@ -43,4 +43,4 @@ Do not change facts while editing prose. Keep every name, number, quote, and cla
 - Invented terminology for a concept the user already named.
 - Questions that could have been answered from the request or the code.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [interface](../interface-principles/SKILL.md) for command-line output, [transparency](../transparency-principles/SKILL.md) for making failures inspectable, [debugging](../debugging-principles/SKILL.md) for reporting a cause.
+For the scope and limits of the sources, see [sources](references/sources.md).

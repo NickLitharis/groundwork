@@ -16,7 +16,7 @@ Keep glue layers thin. Glue that adapts between layers should not hide the seams
 
 ## Keep failures visible
 
-In code, a failure should keep its origin. The error should name the step that failed and carry the state it left behind, so whoever diagnoses it can see the original fault. A handler that swallows an error and continues on partial state moves the fault to a later step, where its cause is hard to find. Which failures to recover from, and how to recover, belongs to [reliability-principles](../reliability-principles/SKILL.md). How an agent reports a failure to a person belongs to [communication-principles](../communication-principles/SKILL.md).
+In code, a failure should keep its origin. The error should name the step that failed and carry the state it left behind, so whoever diagnoses it can see the original fault. A handler that swallows an error and continues on partial state moves the fault to a later step, where its cause is hard to find. Recover from a failure only where the code can restore a known good state; otherwise pass the error up with its context.
 
 ## Judge maintainability by live development
 
@@ -29,4 +29,4 @@ Ask whether a dependency or tool is live, dormant, or dead. Live code has an act
 - Hand-maintained data mixed with generated or internal state, so readers cannot tell which is authoritative.
 - Components that are opaque to their own maintainers.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [textuality](../textuality-principles/SKILL.md) for editable formats, [debugging](../debugging-principles/SKILL.md) for finding causes, [reliability](../reliability-principles/SKILL.md) for recovery at runtime.
+For the scope and limits of the sources, see [sources](references/sources.md).

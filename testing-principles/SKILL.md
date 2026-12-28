@@ -33,7 +33,7 @@ Scale effort to impact. A localized deterministic change may need a focused cont
 
 When a bug has a cheap local test target, write the test first and make sure it fails for the bug, not for a typo, a missing import, or a broken setup. Then make the smallest change that makes it pass, and run the surrounding tests. Keep the failing and passing output as evidence; a fix without output is a claim.
 
-Read the full error from a run, including the first error, its file and line, and the frame in the code under test. Confirm that the failure is the reported bug and not a neighboring error before you touch production code. How to find the cause belongs to [debugging-principles](../debugging-principles/SKILL.md). Change one thing per attempt, so you know what fixed it.
+Read the full error from a run, including the first error, its file and line, and the frame in the code under test. Confirm that the failure is the reported bug and not a neighboring error before you touch production code. Change one thing per attempt, so you know what fixed it.
 
 Never weaken, skip, or delete an assertion to make a check pass. If the test is wrong, say why and let the owner decide. When a clean test is impractical, use the closest runnable check, such as a repro command or a log check, and say why no test was written. Do not count a test that mostly exercises mocks as protection for the real integration. For timing contracts such as expiry, prefer a controlled clock or scheduler over sleeps or assumptions about uncontrolled timing.
 
@@ -45,5 +45,5 @@ Never weaken, skip, or delete an assertion to make a check pass. If the test is 
 
 ## Keep principles distinct from procedures
 
-This skill helps choose or interpret tests; it does not dictate a runner, exact test pyramid, report format, or mandatory test-first process. Step-by-step runbooks for a fix loop belong to separate procedure skills, which should cite the principles above rather than restate them. `engineering-principles` addresses broader design and implementation decisions. These operational workflows complement rather than replace contract-based judgment.
+This skill helps choose or interpret tests; it does not dictate a runner, exact test pyramid, report format, or mandatory test-first process.
 

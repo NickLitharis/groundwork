@@ -37,4 +37,4 @@ When high-level logic meets low-level primitives, a glue layer is needed to conn
 - Glue that grows into a second implementation of one of the layers.
 - Splitting for its own sake, producing many small interfaces that each need documentation and tests.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [unix-philosophy](../unix-philosophy-principles/SKILL.md) for responsibility boundaries, [transparency](../transparency-principles/SKILL.md) for how internals stay inspectable, [composition](../composition-principles/SKILL.md) for how modules run together.
+For the scope and limits of the sources, see [sources](references/sources.md).

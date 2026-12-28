@@ -24,5 +24,5 @@ This skill is an original synthesis of the transparency, repair, and maintainabi
 
 ## Modern application
 
-- Failure-noise guidance applies to services and libraries alike. Its relation to retries, timeouts, and recovery is covered by the reliability skill.
+- Failure-noise guidance applies to services and libraries alike. Its relation to retries, timeouts, and recovery is not covered here.
 - Inspectability is applied to logs, traces, and stored state as one design concern. The book does not discuss specific observability products.

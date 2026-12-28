@@ -5,7 +5,7 @@ description: Use when designing or changing services, jobs, or stateful systems 
 
 # Make reliability claims testable
 
-Use only the parts that match the system's failure modes. A script with no concurrent callers or remote side effects may need clear error handling and a backup, not retry budgets, circuit breakers, or a queueing architecture. This skill complements established SRE, incident, and domain-specific procedures; it is not an all-skills pipeline.
+Use only the parts that match the system's failure modes. A script with no concurrent callers or remote side effects may need clear error handling and a backup, not retry budgets, circuit breakers, or a queueing architecture. This skill complements established SRE, incident, and domain-specific procedures.
 
 ## Define the outcome and invariants
 

@@ -76,4 +76,4 @@ A formal accessibility audit is a separate task; these floors are the minimum a 
 - Touch targets smaller than 24×24 CSS pixels packed together.
 - Destructive actions with no undo and no confirmation.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [communication](../communication-principles/SKILL.md) for messages from the agent to the user, [documentation](../documentation-principles/SKILL.md) for help text and reference material, [portability](../portability-principles/SKILL.md) for platform differences in layout and input.
+For the scope and limits of the sources, see [sources](references/sources.md).

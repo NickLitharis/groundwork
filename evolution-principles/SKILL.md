@@ -6,7 +6,7 @@ description: >-
 
 # Evolve software without confusing code cleanup with contract change
 
-Use this skill when a change must coexist with deployed code, stored data, clients, workers, or queued work. For a local, isolated change with no relevant existing contract, apply only the relevant principles. This skill complements—not replaces—domain-specific release, migration, and review workflows. Do not load every principles skill as a pipeline.
+Use this skill when a change must coexist with deployed code, stored data, clients, workers, or queued work. For a local, isolated change with no relevant existing contract, apply only the relevant principles. This skill complements—not replaces—domain-specific release, migration, and review workflows.
 
 ## Decide what kind of change this is
 

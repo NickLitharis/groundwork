@@ -12,7 +12,7 @@ None. The idea of recording a limit with the code it limits is a practitioner co
 
 ## Limits and dated claims
 
-- The procedure defines the marker convention for one local project. Other projects may use different markers, and the suite does not require one.
+- The procedure defines the marker convention for one local project. Other projects may use different markers, and this skill does not require one.
 - The rules are judgment-based. The procedure gives no measured thresholds for when a ceiling is near.
 
 ## Modern application

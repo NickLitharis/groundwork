@@ -25,13 +25,13 @@ Validate at the appropriate boundary. On malformed input, do not quietly skip re
 
 Support familiar conventions where appropriate: `--help`, `--version`, and `--` to end option parsing. Use the platform's argument-parsing facilities rather than a fragile handwritten parser.
 
-Add only the configuration sources the application needs. Precedence for those sources is owned by [configuration-principles](../../configuration-principles/SKILL.md). Keep secrets out of logs, and consider process-list exposure before accepting secrets as command-line arguments.
+Add only the configuration sources the application needs. Document their precedence; command-line flags normally override environment variables, which override files. Keep secrets out of logs, and consider process-list exposure before accepting secrets as command-line arguments.
 
 ## Policy and mechanism
 
 Separate parsing, domain transformation, and I/O when they have independent responsibilities or need separate verification. A few functions may be enough. Do not require separate executables or services.
 
-Choose the simplest useful boundary: an ordinary function, a library API, a stream, a subprocess, or a network protocol. A process or service boundary adds deployment, failure, and serialization costs. Unix composability does not imply microservices. How parts connect is owned by [composition-principles](../../composition-principles/SKILL.md).
+Choose the simplest useful boundary: an ordinary function, a library API, a stream, a subprocess, or a network protocol. A process or service boundary adds deployment, failure, and serialization costs. Unix composability does not imply microservices.
 
 ## Example
 

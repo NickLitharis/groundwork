@@ -21,9 +21,9 @@ Write a big component only when a demonstration shows that nothing smaller will 
 
 Distrust any claim of "one true way" when the problem has several reasonable solutions (Rule of Diversity). Compare alternatives on the concrete constraints before choosing.
 
-## Rules owned by other skills
+## Apply the remaining rules
 
-This skill only maps the rules to their owners. Optimization (Rule of Optimization) belongs to [performance-principles](../performance-principles/SKILL.md). Extensibility without speculative features belongs to [engineering-principles](../engineering-principles/SKILL.md). Modularity, composition, and transparency belong to their own skills, linked below.
+Make it work before you make it fast, and measure before optimizing (Rule of Optimization). Leave room to extend a format or interface, such as a version field, but do not build features nobody has asked for (Rule of Extensibility). Make behavior easy to inspect (Rule of Transparency), and when something must fail, fail early and visibly (Rule of Repair).
 
 ## Watch for these failure modes
 
@@ -33,4 +33,4 @@ This skill only maps the rules to their owners. Optimization (Rule of Optimizati
 - Treating the rules as a reason to split systems into many services. The rules govern interfaces and responsibilities, not deployment topology.
 - Treating economy as a reason to skip maintainability. The rule that programmer time is expensive is a trade-off from its era; weigh the current cost of machine time and of maintenance before applying it.
 
-For the scope of the sources and their dated claims, see [sources](references/sources.md). Related disciplines: [modularity](../modularity-principles/SKILL.md) for boundaries, [composition](../composition-principles/SKILL.md) for how parts connect, [interface](../interface-principles/SKILL.md) for user-facing surfaces.
+For the scope of the sources and their dated claims, see [sources](references/sources.md).

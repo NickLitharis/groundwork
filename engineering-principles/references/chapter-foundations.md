@@ -11,7 +11,7 @@ This reference records the inspected material behind the core guidance. It is a 
 
 ## Synthesis boundaries
 
-The recommendations below combine the inspected authors’ advice with practical synthesis for code changes. They do not imply that the authors all agree, that a technique is empirically optimal, or that this skill has been evaluated. Keep established security, compatibility, performance, and Unix guidance in the core; use the focused companion skills for deeper diagnosis, testing, evolution, reliability, or security work rather than duplicating their manuals.
+The recommendations below combine the inspected authors’ advice with practical synthesis for code changes. They do not imply that the authors all agree, that a technique is empirically optimal, or that this skill has been evaluated. Keep established security, compatibility, performance, and Unix guidance in the core.
 
 ## Decision examples: why and how to check
 

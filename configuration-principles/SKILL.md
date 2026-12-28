@@ -45,4 +45,4 @@ Every setting is a branch in the program's behavior and a combination to test an
 - Settings that change behavior in ways the program does not report.
 - Configuration that cannot be overridden for a single run, which makes scripted use fragile.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [interface](../interface-principles/SKILL.md) for command-line design, [minilanguage-generation](../minilanguage-generation-principles/SKILL.md) when configuration becomes a language, [portability](../portability-principles/SKILL.md) for settings that differ across platforms.
+For the scope and limits of the sources, see [sources](references/sources.md).

@@ -124,7 +124,7 @@ Ask the agent to read the relevant `SKILL.md` from this checkout and load any li
 
 ## Use
 
-Choose a skill for the decision at hand. For a stored-data migration, use Evolution to protect existing consumers and Data modeling to define what records mean. For a slow endpoint, use Performance to measure cost and Debugging to find the cause.
+Choose a skill for the decision at hand. Each skill stands alone: an agent can use it without loading any other. For a stored-data migration, use Evolution. To define what records mean, use Data modeling. For a slow endpoint, use Performance.
 
 <details>
 <summary>Copyable prompts for all 24 skills</summary>
@@ -232,7 +232,7 @@ The foundations use original synthesis informed by these sources. The linked not
 
 **What’s verified:** Skill structure and bundled reference links. The suite has not demonstrated reliable automatic selection or a comparative effectiveness benefit.
 
-Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 14 skills added after the original ten have not been evaluated. The current Testing, Evolution, Documentation, Communication, Security, and Debugging skills also differ from their earlier text. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
+Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 14 skills added after the original ten have not been evaluated. Of the ten evaluated skills, all except Version control have changed since those runs. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
 
 <details>
 <summary>Eight specialist smoke tasks (2026-11-21)</summary>

@@ -40,4 +40,4 @@ An interface should behave the same way when a person uses it and when a script 
 - Errors that do not identify the failing input or the next step.
 - Default behavior that changes without notice.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [configuration](../configuration-principles/SKILL.md) for settings that shape the interface, [communication](../communication-principles/SKILL.md) for messages to people, [composition](../composition-principles/SKILL.md) for how interfaces connect.
+For the scope and limits of the sources, see [sources](references/sources.md).

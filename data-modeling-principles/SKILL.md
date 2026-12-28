@@ -5,7 +5,7 @@ description: Use when defining or reviewing the meaning, identity, invariants, r
 
 # Model what the data means
 
-Use this skill when a decision changes what a datum represents, which values are valid, how facts relate, or what consumers may infer. Model across tables, objects, documents, messages, files, events, and views; do not equate the domain model with an ORM or storage schema. Apply only relevant checks. This skill complements—not replaces—other principles skills and is not an all-skills pipeline.
+Use this skill when a decision changes what a datum represents, which values are valid, how facts relate, or what consumers may infer. Model across tables, objects, documents, messages, files, events, and views; do not equate the domain model with an ORM or storage schema. Apply only relevant checks.
 
 ## Make meaning and distinctions explicit
 
@@ -33,4 +33,4 @@ For deeper worked examples and evidence checks, read [references/modeling-exampl
 
 ## Keep boundaries clear
 
-Modeling establishes what facts mean and what must remain true. For changing already-persisted or published contracts, use [evolution-principles](../evolution-principles/SKILL.md) for compatibility, migration, rollout, and cutover. When concurrent writes, partial failure, retries, or recovery threaten an invariant, use [reliability-principles](../reliability-principles/SKILL.md) for runtime guarantees. Do not turn a modeling decision into a migration plan or a failure-handling prescription.
+Modeling establishes what facts mean and what must remain true. If the model changes data already stored or published, say which existing readers, writers, and records it affects, and leave the rollout steps to a separate migration plan. If concurrent writes, retries, or partial failure could break an invariant, name the invariant and the layer that must enforce it. Do not turn a modeling decision into a migration plan or a failure-handling prescription.

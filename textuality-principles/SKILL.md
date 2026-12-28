@@ -30,4 +30,4 @@ Use one convention for delimiters, escaping, comments, and versioning across a f
 - Format changes that are not versioned, leaving readers unable to distinguish old and new data.
 - Formats that carry internal implementation details that callers then depend on.
 
-For the scope and limits of the sources, see [sources](references/sources.md). Related disciplines: [transparency](../transparency-principles/SKILL.md) for inspectability, [composition](../composition-principles/SKILL.md) for how formats move between programs, [evolution](../evolution-principles/SKILL.md) for changing a stored format.
+For the scope and limits of the sources, see [sources](references/sources.md).
