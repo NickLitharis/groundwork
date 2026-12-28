@@ -53,6 +53,7 @@ These points were not taken from an inspected source:
 - Showing that a check can fail, and testing a search on a known case.
 - Rechecking after the last change.
 - The advice for research, data changes, deployments, and documents.
+- Opening the test script, reproducing a problem before reporting it, settling evidence that disagrees, and cleaning up. These were added after a small local trial in which reviewers failed in those ways.
 - Scaling effort to risk, and staying within authorization while verifying.
 
 ## Limits and dated claims

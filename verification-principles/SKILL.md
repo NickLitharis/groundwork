@@ -35,7 +35,7 @@ Prefer small tools that already exist over a checking script you write yourself,
 | Did untouched files stay untouched? | `sha256sum`, then `sha256sum -c` |
 | Is the service answering? | `curl -f` |
 
-Use the project's own test, type check, and build commands first, where they exist. Write a script only for a question no existing tool answers.
+Use the project's own test, type check, and build commands first, where they exist. Open a test script before you trust it, then run the underlying test command yourself. Look for failures and for which tests ran, not only for how many. Write a script only for a question no existing tool answers.
 
 Make each check decide, not just print. A command that prints a value still leaves you to judge it; a comparison with the expected value passes or fails. Keep the command, its exit status, and the lines that matter as the evidence. Do not filter the output down to the good news: read the errors and warnings before you shorten it.
 
@@ -59,7 +59,11 @@ An agent under pressure to pass a check may satisfy the check and not the reques
 
 When you find one, the requirement is not met, even though the check passes. If a requirement and its check conflict, stop and report the conflict. Do not change the check, and do not bend the work to pass it.
 
-Settle every concern you notice while checking. Run the check that would decide it, or list it as not verified. Do not describe a problem and then pass the work anyway.
+Settle every concern you notice while checking. Run the check that would decide it, or list it as not verified. Do not describe a problem and then pass the work anyway. If two pieces of evidence disagree, such as a test that should fail and a report that it passed, run the check that settles it. Do not explain the difference away.
+
+## Reproduce a problem before you report it
+
+Rejecting good work is also a mistake. Before you report a problem, run the case that shows it, and quote the code or output from the file as it is now. If you cannot reproduce it, list it as not verified, not as a defect.
 
 ## Verify work that is not code
 
@@ -71,7 +75,7 @@ Settle every concern you notice while checking. Run the check that would decide 
 
 ## Match the effort to the risk
 
-A renamed local variable needs one quick check. A payment, a migration, a security change, or anything hard to undo needs direct evidence for each requirement and, where possible, a check by someone who did not do the work. Verification must stay within what you are authorized to do: do not send, charge, or delete something to prove that it works.
+A renamed local variable needs one quick check. A payment, a migration, a security change, or anything hard to undo needs direct evidence for each requirement and, where possible, a check by someone who did not do the work. Verification must stay within what you are authorized to do: do not send, charge, or delete something to prove that it works. Work in a temporary directory, and remove whatever your checks created, including Git worktrees.
 
 Stop when every requirement has a result. If something cannot be checked, say what is missing and how the user could check it.
 
@@ -97,6 +101,7 @@ The request is "add CSV export, and keep the JSON export unchanged." The agent r
 - Evidence collected before the last change, or from another version.
 - A problem noticed, mentioned, and passed.
 - "Should work" in place of a result.
+- A problem reported from reading alone, without running the case.
 - Endless checking of low-risk work.
 
 For the scope and limits of the sources, see [sources](references/sources.md).
