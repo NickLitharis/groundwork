@@ -55,6 +55,8 @@ For generated files, edit the source and regenerate, never the output.
 
 Before extracting, identify the shared contract, the expected reasons for change, and the complexity the abstraction removes. Do not use a numerical repetition threshold as proof. A little duplication can cost less than the wrong coupling.
 
+For worked examples of these decisions, including when to share code, split a function, or trust a passing test, see [Tradeoffs](references/tradeoffs.md).
+
 ### SOLID as diagnostic questions
 
 Use these questions where the design benefits; do not impose an object-oriented architecture on procedural or functional code.

@@ -25,4 +25,4 @@ The dormant and dead dependency check comes from Raymond, *The Art of Unix Progr
 
 Language-agnostic and tool-agnostic. No mandatory framework, object-oriented design, dependency, test runner, coverage percentage, numeric code-size limit, multi-agent workflow, or report template. Repository-specific requirements and specialized language/security guidance still apply. This skill supplies engineering judgment, not a replacement for them.
 
-For chapter-grounded design, complexity, interface, performance, and test tradeoffs—plus inspected-content limits and realistic decision examples—see [Chapter foundations](chapter-foundations.md). Farley’s preface and Chapter 3 are the only inspected portions of *Modern Software Engineering*; no detailed claims are drawn from its unread design chapters.
+For chapter-grounded design, complexity, interface, performance, and test tradeoffs—plus inspected-content limits—see [Chapter foundations](chapter-foundations.md). Worked examples are in [Tradeoffs](tradeoffs.md). Farley’s preface and Chapter 3 are the only inspected portions of *Modern Software Engineering*; no detailed claims are drawn from its unread design chapters.

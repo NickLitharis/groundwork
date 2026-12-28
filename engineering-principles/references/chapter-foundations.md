@@ -1,4 +1,4 @@
-# Chapter foundations and decision examples
+# Chapter foundations
 
 This reference records the inspected material behind the core guidance. It is a source map, not a claim that any source proves this skill effective. The original sources are further reading only; applying the skill does not require network access.
 
@@ -11,10 +11,4 @@ This reference records the inspected material behind the core guidance. It is a 
 
 ## Synthesis boundaries
 
-The recommendations below combine the inspected authors’ advice with practical synthesis for code changes. They do not imply that the authors all agree, that a technique is empirically optimal, or that this skill has been evaluated. Keep established security, compatibility, performance, and Unix guidance in the core.
-
-## Decision examples: why and how to check
-
-1. **Shared mechanism or caller-specific interface?** Two consumers need text insertion, but only one has a “delete selection” UI action. Keep a mechanism-level insert/delete/position interface if both callers can use it; implement selection policy at the UI boundary. This is somewhat general for identifiable consumers, not a plugin framework for guessed futures. Check whether the shared contract expresses domain operations, whether each caller can use it without leaking its policy, and whether tests cover both relevant call paths.
-2. **Split a long function or keep it cohesive?** A 45-line transaction coordinates state changes and rollback; extracting each few-line block would add interfaces and hide the invariant. Keep the cohesive operation or extract only a meaningful boundary, and comment the non-obvious invariant. Judge the whole reading and change cost, not a line threshold. Check that the invariant remains visible, that error paths are understandable, and that any extraction has a useful contract.
-3. **Are green tests enough to claim a refactor is safe?** A unit test passes after changing a serializer, but does not exercise persisted output consumed by another version. Treat the pass as evidence only for its asserted behavior; inspect compatibility needs and add an appropriate consumer or format-level check if the boundary matters. Check what ran, what each assertion observes, and which externally relied-on behavior remains untested.
+The skill’s recommendations combine the inspected authors’ advice with practical synthesis for code changes. They do not imply that the authors all agree, that a technique is empirically optimal, or that this skill has been evaluated. Keep established security, compatibility, performance, and Unix guidance in the core.
