@@ -11,7 +11,7 @@ This skill is an original synthesis based on the configuration chapter of Raymon
 
 ## Book-derived principles
 
-- Precedence from global to local, with command-line options most local.
+- Precedence from global to local, with command-line options most local. The book's five places are system run-control files, system environment variables, user run-control files, user environment variables, and command-line switches.
 - Choose the mechanism by how often a preference changes.
 - Provide a command-line override so scripted behavior is well defined.
 - Batch tools are configured by options; interactive tools may rely on files.
@@ -23,5 +23,6 @@ This skill is an original synthesis based on the configuration chapter of Raymon
 
 ## Modern application
 
+- The skill's precedence list departs from the book's: it treats the environment as one source, because a process receives it merged, and adds built-in defaults and project files. The credential guidance is also this skill's addition.
 - The lifetime-based placement rule is applied to any settings system, including cloud deployment variables and secret stores.
 - The emphasis on fewer settings is a design judgment applied to modern tools. The book does not set a maximum number of options.

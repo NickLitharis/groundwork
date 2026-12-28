@@ -25,6 +25,12 @@ Find every path to the protected operation: UI, API, alternate routes, batch/adm
 
 Defense in depth means controls with distinct value and preferably independent failure modes—not copying the same check into multiple places and assuming more checks equal more security. Add a second control when it addresses a separate path or failure, and account for complexity, operational burden, and user impact.
 
+## Keep untrusted data out of code
+
+Injection happens when untrusted data reaches an interpreter as code: a SQL query, a shell command, an HTML page, or a template. Use an interface that keeps the two apart: parameterized queries, a subprocess argument list with no shell, and templates that escape for the exact output context. Where a part cannot be a parameter, such as a table name or sort column, map the input to a fixed set of allowed values. Escape by hand only when no such interface exists, using the rules of that interpreter.
+
+An argument list stops shell injection, not argument injection: a value that starts with `-` may still be read as an option, so validate it or end option parsing with `--` where the program supports it. Input validation does not replace any of this. Test with input that contains the interpreter's special characters.
+
 ## Handle failure by protected action and domain
 
 When authentication, authorization, integrity verification, or policy evaluation is invalid or unavailable, do not grant the protected action. That is fail-closed authorization; it does not mean shutting down every function. A bounded read-only, recovery, or emergency path is acceptable only when its authority, limits, audit, and failure behavior are designed and tested.

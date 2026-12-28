@@ -26,6 +26,7 @@ This skill is an original synthesis based on the multiprogramming chapter of Ray
 
 ## Modern application
 
+- The question of whether a mechanism crosses hosts is this skill's addition. The book's equivalence claim is applied only to mechanisms on one host.
 - The coupling ranking is applied to in-process calls, subprocesses, and networked services alike. The mechanisms are the same, but the failure modes (timeouts, partial failure) are handled by the reliability skill.
 
 ## Related reading not inspected

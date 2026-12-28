@@ -14,11 +14,11 @@ Check in this order of importance: correct, safe, holds under the expected load,
 
 ## Require a concrete case for every finding
 
-A finding states an input or situation and the wrong result it produces: "when the list is empty, the total is returned as zero instead of an error." If you cannot state the case, do not report the finding. Before you claim code is unused, search the whole tree, including tests, configuration, and dynamic references. Before you claim a caller is broken, find the caller.
+A finding states an input or situation and the wrong result it produces: "when the list is empty, the total is returned as zero instead of an error." If you cannot state the case, do not report it as a finding. If the possible harm is severe, such as data loss or a security hole, list it separately as an unconfirmed risk: say what you suspect, why, and what check would settle it. Before you claim code is unused, search the whole tree, including tests, configuration, and dynamic references. Before you claim a caller is broken, find the caller or the evidence of an external one.
 
 ## Read beyond the diff
 
-Before you judge a change, read its callers and the tests that cover the changed code. A broken caller is a finding only with the caller's file and line. If you did not read a caller, list it as unchecked in the verdict, so the author knows where the review stopped. A fix applied in one caller while a shared function stays broken is a finding. Proving that a change is safe outside its diff is covered by [evolution-principles](../evolution-principles/SKILL.md).
+Before you judge a change, read its callers and the tests that cover the changed code. A broken caller in the repository is a finding only with the caller's file and line. For a consumer outside the repository, cite the contract the change violates, such as a published schema, API documentation, or a rejection log. If you did not read a caller, list it as unchecked in the verdict, so the author knows where the review stopped. A fix applied in one caller while a shared function stays broken is a finding. Proving that a change is safe outside its diff is covered by [evolution-principles](../evolution-principles/SKILL.md).
 
 ## Judge scale against the stated load
 

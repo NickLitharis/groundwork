@@ -32,5 +32,5 @@ A stable reproducer is valuable when it can be obtained, but it is not a gate to
 
 ## Keep principles distinct from procedures
 
-This skill guides how to reason about a failure; it does not require a fixed report, a mandatory reproducer, or a particular debugger. Use repository-specific diagnosis workflows when they fit: `ds-unstick` helps after repeated failed fixes, while `engineering-principles` covers broader implementation choices. Neither a narrowed diff nor a successful test alone establishes root cause.
+This skill guides how to reason about a failure; it does not require a fixed report, a mandatory reproducer, or a particular debugger. Use repository-specific diagnosis workflows when they fit; `engineering-principles` covers broader implementation choices. Neither a narrowed diff nor a successful test alone establishes root cause.
 

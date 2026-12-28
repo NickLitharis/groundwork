@@ -16,7 +16,7 @@ Build components to be connected to other components. The standard streams conve
 
 Use the least coupled mechanism that handles the work:
 
-- **Shellout or pipeline**: one-way data flow, with no protocol during execution. Lowest coupling. Prefer it when the input is known in advance and the output is the result.
+- **Shellout or pipeline**: one-way data flow, with no protocol during execution. Lowest coupling. Prefer it when the input is known in advance and the output is the result. Pass untrusted values as an argument list, never inside a shell string; see [security](../security-principles/SKILL.md).
 - **Wrapper**: a thin layer that calls another program with fixed arguments to change its behavior. Use it to hide a complicated invocation, not to add logic.
 - **Interactive slave process**: two-way exchange through a child process's standard streams. Both sides need a state machine to avoid deadlocks and races. This is harder to test and debug than a shellout. Use it only when the protocol is trivially simple, or when the child speaks a proper application protocol.
 - **Client and server over a protocol**: separates responsibilities and lets each side change independently, at the cost of a defined protocol and handling of network failure. Splitting an application into a client and server can hold complexity down, because each side keeps its own responsibilities.
@@ -29,7 +29,9 @@ Keep the protocol as small as possible. Each message type, field, and state tran
 
 ## Choose boundaries by responsibility
 
-Temporary files, sockets, shared memory, and RPC are closely equivalent in what data they can move. The differences are at the edges: how the two sides establish contact, who serializes and parses messages, how buffering behaves, and what atomicity the messages have. Choose a mechanism based on those edge properties, not on which one is most fashionable.
+First ask whether the parts must run on different machines. Shared memory and local temporary files work only on one host. A network connection can cross hosts, but it adds latency, partial failure, and a trust boundary.
+
+On one host, temporary files, sockets, and shared memory can move much the same data. The differences are at the edges: how the two sides establish contact, who serializes and parses messages, how buffering behaves, and what atomicity the messages have. Choose a mechanism based on those edge properties, not on which one is most fashionable.
 
 ## Watch for these failure modes
 

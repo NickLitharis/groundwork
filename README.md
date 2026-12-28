@@ -232,7 +232,7 @@ The foundations use original synthesis informed by these sources. The linked not
 
 **What’s verified:** Skill structure and bundled reference links. The suite has not demonstrated reliable automatic selection or a comparative effectiveness benefit.
 
-Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 14 skills added after the original ten have not been evaluated. The current Testing, Evolution, Documentation, and Communication skills also differ from their earlier text. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
+Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 14 skills added after the original ten have not been evaluated. The current Testing, Evolution, Documentation, Communication, Security, and Debugging skills also differ from their earlier text. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
 
 <details>
 <summary>Eight specialist smoke tasks (2026-11-21)</summary>

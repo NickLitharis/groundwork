@@ -40,7 +40,7 @@ Keep the user informed. After an action, show a result within a reasonable time:
 
 ## Prevent errors and allow recovery
 
-Design so that the common mistakes cannot happen: disable a submit button until the required fields are filled, or confirm only actions that cannot be undone. Where an action can be reversed, offer undo rather than a confirmation dialog. Users need a way out of any state they entered by mistake, such as cancelling a flow or leaving an edit without saving. Use good error messages as the second line of defense, not the first.
+Design so that the common mistakes are hard to make: mark required fields, use inputs that accept only valid values, and confirm only actions that cannot be undone. Keep the submit button enabled while the form is incomplete. A disabled button does not say what is missing; on submit, show a specific error beside each field that needs attention. Where an action can be reversed, offer undo rather than a confirmation dialog. Users need a way out of any state they entered by mistake, such as cancelling a flow or leaving an edit without saving. Use good error messages as the second line of defense, not the first.
 
 ## Write the words on screen
 
@@ -55,6 +55,8 @@ Whatever the style, these are floors, not style choices. Check them on the actua
 - **Contrast.** Text has a contrast ratio of at least 4.5:1 against its background. Large text (18 pt, or 14 pt bold) needs at least 3:1 (WCAG 2.2 1.4.3, AA).
 - **Color is not the only signal.** Errors, required fields, and status must also be shown by text, an icon, or position (WCAG 2.2 1.4.1, A).
 - **Visible keyboard focus.** Every focusable element shows a focus indicator that does not disappear on a timer (WCAG 2.2 2.4.7, AA).
+- **Keyboard operation.** Everything a pointer can do also works from the keyboard, and focus never gets trapped (WCAG 2.2 2.1.1 and 2.1.2, A).
+- **Form labels.** Every input has a visible label that is linked to it in code. A placeholder is not a label (WCAG 2.2 1.3.1 and 3.3.2, A).
 - **Touch targets.** Pointer targets are at least 24×24 CSS pixels, or have enough spacing around them (WCAG 2.2 2.5.8, AA). Targets of 44×44 are the AAA enhanced size and are a good default for primary touch controls.
 - **Mobile width.** The layout works without horizontal scrolling at a phone's width.
 - **Reduced motion.** Honored as described above.

@@ -15,9 +15,9 @@ The Unix tradition treats the operating-system interface as the stable part and 
 
 Prefer open standards and widely implemented specifications over vendor-specific or short-lived technologies. Projects often outlive their expected lifetimes, so a choice that looks temporary frequently becomes permanent.
 
-## Treat throwaway code as long-lived
+## Make the cheap portable choice, even in small tools
 
-Assume that a small tool will be kept longer than planned. Apply the same portability decisions to small tools as to large ones. A one-off script that hard-codes a path or a platform quirk tends to become someone's dependency.
+Small tools are often kept longer than planned. When the portable choice costs about the same, take it: accept a path instead of hard-coding one, use the standard library's path and encoding functions, and state the platform you assume. Do not add platform layers, fallbacks, or test matrices for platforms nobody has asked for; [engineering-principles](../engineering-principles/SKILL.md) covers building only for current requirements.
 
 ## Isolate what cannot be portable
 
