@@ -97,3 +97,4 @@ Before declaring completion, ask:
 
 Use this check privately; do not emit a boilerplate report or principle score for every edit.
 
+For the scope and limits of the sources, see [sources](references/sources.md).

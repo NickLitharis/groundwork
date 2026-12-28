@@ -43,3 +43,4 @@ Operational measures should expose user outcomes and actionable failure signals 
 - **A payment API times out after submitting a charge.** The charge may have committed. Reuse a durable operation identity bound to the request, check status or reconcile after timeout, and retry only under the provider's idempotency contract and retention window. Check: timeout-after-commit and conflicting key payload behavior; do not assume rollback reverses a charge.
 - **Workers fall behind during a dependency outage.** Unbounded queues and nested retries may turn a transient outage into overload. Bound concurrency/queue growth, deadlines, and a shared retry budget; defer or shed work only if product invariants permit. Check: saturation behavior, recovery rate, and whether retry load remains bounded.
 
+For the scope and limits of the sources, see [sources](references/sources.md).

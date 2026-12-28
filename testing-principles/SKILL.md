@@ -47,3 +47,4 @@ Never weaken, skip, or delete an assertion to make a check pass. If the test is 
 
 This skill helps choose or interpret tests; it does not dictate a runner, exact test pyramid, report format, or mandatory test-first process.
 
+For the scope and limits of the sources, see [sources](references/sources.md).

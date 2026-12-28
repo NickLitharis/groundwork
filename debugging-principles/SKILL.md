@@ -34,3 +34,4 @@ A stable reproducer is valuable when it can be obtained, but it is not a gate to
 
 This skill guides how to reason about a failure; it does not require a fixed report, a mandatory reproducer, or a particular debugger. Use repository-specific diagnosis workflows when they fit. Neither a narrowed diff nor a successful test alone establishes root cause.
 
+For the scope and limits of the sources, see [sources](references/sources.md).

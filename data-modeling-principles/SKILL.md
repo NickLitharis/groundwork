@@ -34,3 +34,5 @@ For deeper worked examples and evidence checks, read [references/modeling-exampl
 ## Keep boundaries clear
 
 Modeling establishes what facts mean and what must remain true. If the model changes data already stored or published, say which existing readers, writers, and records it affects, and leave the rollout steps to a separate migration plan. If concurrent writes, retries, or partial failure could break an invariant, name the invariant and the layer that must enforce it. Do not turn a modeling decision into a migration plan or a failure-handling prescription.
+
+For the scope and limits of the sources, see [sources](references/sources.md).

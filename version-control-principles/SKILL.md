@@ -40,3 +40,5 @@ Choose recovery based on what must be preserved and who depends on the history. 
 Do not run destructive cleanup, overwrite user changes, discard uncommitted work, force-push, or rewrite shared history without explicit authorization and coordination. A commit records tracked staged content—not untracked or unstaged files—and is not a backup. A reflog may help find recent local reference movements, but it is local, expires, and cannot recover arbitrary never-committed edits. Do not promise recovery; preserve data first and use the project’s recovery process.
 
 For conditional examples, see [references/workflow-examples.md](references/workflow-examples.md).
+
+For the scope and limits of the sources, see [sources](references/sources.md).

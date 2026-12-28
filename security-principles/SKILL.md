@@ -53,3 +53,4 @@ Use applicable, current requirements rather than treating a standard as universa
 - **An authorization service is temporarily unavailable.** Do not grant an admin operation based on a cached default. Consider a narrowly scoped read-only or emergency path only if its policy and audit are independently defined. Check that the failure does not disclose protected data or unnecessarily disable unrelated safe functions.
 - **A service integration adds a dependency and diagnostic logging.** Limit credentials and fields sent; inspect dependency provenance/permissions and ensure errors do not log tokens or sensitive payloads. Check logs from failure paths, not just successful requests. Follow existing supply-chain processes instead of inventing duplicate blanket controls.
 
+For the scope and limits of the sources, see [sources](references/sources.md).

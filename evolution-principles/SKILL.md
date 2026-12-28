@@ -52,3 +52,4 @@ For a refactor, compare relevant before/after behavior and keep a recoverable wo
 - **Remove a database column during a rolling deploy.** Old workers may still write it and queued jobs may run later. Add compatibility first, migrate and observe old use, then contract only after the actual consumers are gone. Check: old/new code against intermediate schema, migration completion, and delayed-job handling. A fixed number of releases is not the criterion.
 - **Change an event consumed by an independently deployed partner.** This is a contract change, not a refactor. Preserve old-reader compatibility or coordinate a cutover under an agreed support window; do not assume a code rollback reverses already published events. Check: consumer contract evidence and a defined recovery or forward-fix plan.
 
+For the scope and limits of the sources, see [sources](references/sources.md).
