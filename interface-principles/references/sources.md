@@ -30,6 +30,7 @@ This skill is an original synthesis based on the interface chapter and related m
 ## Modern application
 
 - The stdout and stderr separation applies to any CLI intended for scripting.
+- "Make function calls clear at the call site" is this skill's own guidance. No source on language-level APIs was inspected for it.
 - The non-interactive path rule is an application of the book's scriptability guidance to modern tools.
 
 ## Scope note (moved from SKILL.md)

@@ -24,6 +24,14 @@ The same principle applies to visible output in general. Each unneeded line is a
 
 A script can react only to what the program reports through its exit status and stderr. Use zero exit status for success and a nonzero status for failure, and document any specific codes the tool promises. Include enough context in the diagnostic to act on the failure, without secrets. Do not promise that piped output is atomic: say whether malformed input can leave partial output. Accept input leniently only through an explicit, documented mode; be generous in what the specification allows, but do not let an implementation silently accept malformed input, because that spreads incompatibility. Details and examples are in [CLI contracts](references/cli-contracts.md).
 
+## Make function calls clear at the call site
+
+A reader should understand a call without opening the function. Name the function for its result or effect. Avoid bare boolean arguments: `create_user(name, email, True)` hides its meaning, so use a named argument, an enum, or two functions. Put units in the name or type, such as `timeout_seconds`. When two parameters have the same type and are easy to swap, make callers name them.
+
+Keep required parameters few, and give the rest defaults that are safe. A default that deletes, overwrites, or skips a check is not safe.
+
+Return one predictable shape. Use an empty list for "no results", not null in some cases and a list in others. Signal failure the way the language and codebase already do, and never with a value that could pass for a real result, such as `-1` or an empty string. Say in the signature or its documentation if the function changes its arguments, does I/O, or can block.
+
 ## Delegate to familiar tools
 
 When a task is better done by a tool the user already knows, let the user choose that tool. A program that needs substantial text entry should call the user's editor rather than embed its own.
@@ -39,5 +47,7 @@ An interface should behave the same way when a person uses it and when a script 
 - Prompts that cannot be bypassed in scripts.
 - Errors that do not identify the failing input or the next step.
 - Default behavior that changes without notice.
+- Calls whose arguments make no sense without opening the function.
+- A failure returned as a value that looks like a normal result.
 
 For the scope and limits of the sources, see [sources](references/sources.md).
