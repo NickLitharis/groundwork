@@ -23,10 +23,16 @@ A complex binary format or protocol is a strong signal to stop and reconsider. B
 
 Use one convention for delimiters, escaping, comments, and versioning across a format family. Delimiter-separated, record-based, and key-value styles are all common. Choose the simplest that the data needs and document its rules.
 
+Use an existing format, such as JSON or CSV, and its standard library before inventing one. Do not build or split such formats by hand: a comma or quote inside a value will break the result.
+
+State the character encoding and use UTF-8 unless a consumer requires something else. Name it explicitly when reading and writing, because the platform default can differ between machines. For line-based formats, state the line ending and accept both LF and CRLF when reading, unless the format forbids it. Reject invalid bytes with an error that gives their position, rather than silently replacing them.
+
 ## Watch for these failure modes
 
 - Binary formats chosen for speed without a measurement.
 - Text formats with undocumented delimiters or escape rules, which break when data contains the delimiter.
+- Text read or written with the platform's default encoding, which garbles names on another machine.
+- A hand-written parser or writer for a format that already has a library.
 - Format changes that are not versioned, leaving readers unable to distinguish old and new data.
 - Formats that carry internal implementation details that callers then depend on.
 

@@ -21,4 +21,4 @@ This skill is an original synthesis based on the textuality chapter of Raymond's
 ## Modern application
 
 - The skill applies to logs, configuration, API payloads, and stored data alike.
-- Delimiter and escaping advice is an application of general format-design practice, not a claim from the chapter.
+- Delimiter, escaping, encoding, line-ending, and existing-format advice is an application of general format-design practice, not a claim from the chapter.
