@@ -9,10 +9,10 @@ This skill is an original synthesis based on the interface chapter and related m
   - Chapter 11, "Silence Is Golden": standard error for real errors, standard output free of unrequested data, and the guidance that progress indicators are acceptable while unnecessary confirmation dialogs are not.
   - Chapter 1, "Philosophy": Rule of Least Surprise and Rule of Silence, including the Ken Arnold note on attention.
 - Not inspected: "History of Interface Design on Unix," "Evaluating Interface Designs," "Tradeoffs between CLI and Visual Interfaces," "Case Study: Two Ways to Write a Calculator Program," and the interface pattern sections (Filter, Cantrip, Source, Sink, Compiler, ed, Roguelike, CLI Server, Language-Based, Polyvalent-Program, Web Browser). They appear in the table of contents and are not distilled here.
-- Chapter 4, "Modularity" was used for the test that an interface should be describable in plain language. That passage is cited in the modularity skill and is referenced here only for the interface-description habit.
+- Chapter 4, "Modularity" was used for the test that an interface should be describable in plain language. It is used here only for the interface-description habit.
 
   - Chapter 1, "Philosophy": the Postel passage and the McIlroy response, cited for the rule that specifications should be generous and implementations should not silently accept malformed input.
-- `references/cli-contracts.md` is a modern-practice synthesis of stream, exit-status, and option conventions. It was moved here from the engineering skill. The conventions are not claims inspected in the book; the book supports only the Unix stream and silence principles above.
+- `references/cli-contracts.md` is a modern-practice synthesis of stream, exit-status, and option conventions. The conventions are not claims inspected in the book; the book supports only the Unix stream and silence principles above.
 
 ## Book-derived principles
 

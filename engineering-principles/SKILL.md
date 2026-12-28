@@ -75,7 +75,7 @@ Follow repository conventions unless they cause a concrete problem. Function siz
 
 ### Dependencies
 
-Reuse a maintained, appropriate library for difficult established capabilities, especially cryptography and protocol handling. Evaluate fit, security, license, compatibility, operational cost, and dependency weight. Do not add a dependency for a trivial operation already served by the language or repository.
+Reuse a maintained, appropriate library for difficult established capabilities, especially cryptography and protocol handling. Evaluate fit, security, license, compatibility, operational cost, and dependency weight. Check whether it is still maintained: a dormant dependency may be hard to get fixed, and a dead one is often easier to replace than to maintain. Do not add a dependency for a trivial operation already served by the language or repository.
 
 Measure before optimizing, and keep the clear implementation until a measurement or a target justifies another. A stated latency or memory requirement is a contract, and simplicity does not justify breaking it.
 

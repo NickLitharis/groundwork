@@ -17,6 +17,10 @@ This skill is an original synthesis of engineering principles and practical agen
 - [software-engineering — BejeweledMe/codex-pro-agent-skills](https://github.com/BejeweledMe/codex-pro-agent-skills/blob/main/skills/software-engineering/SKILL.md): maintenance over time, risk-proportionate changes, behavior-focused tests, compatibility and migrations.
 - [clean-code — cskwork/clean-code](https://www.skills.sh/cskwork/clean-code/clean-code): focused refactoring, characterization tests, preservation of observable contracts.
 
+## Dependency maintenance
+
+The dormant and dead dependency check comes from Raymond, *The Art of Unix Programming*, Chapter 6, "Designing for Maintainability." It is a heuristic that the book offers without measurement.
+
 ## Deliberate boundaries
 
 Language-agnostic and tool-agnostic. No mandatory framework, object-oriented design, dependency, test runner, coverage percentage, numeric code-size limit, multi-agent workflow, or report template. Repository-specific requirements and specialized language/security guidance still apply. This skill supplies engineering judgment, not a replacement for them.
