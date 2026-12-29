@@ -1,6 +1,12 @@
 # Sources and Scope
 
-This skill is an original synthesis. No book was inspected for it. For the papers, the main text was read on 2026-12-29, without the appendices, some related-work sections, and the end of CRITIC. The Anthropic and METR articles were searched for relevant passages, not read in full.
+This skill is an original synthesis. For the agent papers below, the original review on 2026-12-29 covered the main text without the appendices, some related-work sections, and the end of CRITIC. The Anthropic and METR articles were searched for relevant passages, not read in full.
+
+## Deciding what counts as correct
+
+- Barr et al., [The Oracle Problem in Software Testing: A Survey](https://doi.org/10.1109/TSE.2014.2372785) (2015), abstract only: producing an output and deciding whether it is the desired behavior are different problems. Naming the independent expectation before inspecting the result is this skill's application of that distinction.
+- Zeller et al., *The Fuzzing Book*, [Mutation Analysis](https://www.fuzzingbook.org/html/MutationAnalysis.html), also used by `testing-principles`: the inspected passage describes running a suite against changed programs to see which changes it detects. Trying a known bad input is a smaller check on the same idea, not a measure of overall effectiveness.
+- Zeller, *The Debugging Book*, [Reducing Failure-Inducing Inputs](https://www.debuggingbook.org/html/DeltaDebugger.html), also used by `debugging-principles`: the `ddmin` procedure distinguishes passing, failing, and unresolved outcomes. Applying that distinction to completion claims is an analogy, not a claim that the book evaluated agent reports.
 
 ## Inspected sources
 
@@ -46,14 +52,14 @@ The behavior described in `unix-checks.md` was run on Linux with Bash and GNU to
 
 ## This skill's own guidance
 
-These points were not taken from an inspected source:
+These are practical choices for this skill, not findings about agent performance:
 
 - The three results: met, not met, and not verified.
 - Preferring existing tools over a newly written checking script.
 - Showing that a check can fail, and testing a search on a known case.
 - Rechecking after the last change.
 - The advice for research, data changes, deployments, and documents.
-- Opening the test script, reproducing a problem before reporting it, settling evidence that disagrees, and cleaning up. These were added after a small local trial in which reviewers failed in those ways.
+- Inspecting the runner, reproducing runtime failures, settling evidence that disagrees, and cleaning up. These were added after a small local trial in which reviewers failed in those ways.
 - Scaling effort to risk, and staying within authorization while verifying.
 
 ## Limits and dated claims

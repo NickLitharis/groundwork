@@ -12,8 +12,9 @@ Commands for checking finished work, and the ways they can mislead. The examples
 Status 1 and status 2 are different answers. "Not found" is a result; "could not look" is not.
 
 ```bash
-grep -q 'old_name' src/app.py
-case $? in
+status=0
+grep -F 'old_name' src/app.py >/dev/null || status=$?
+case $status in
   0) echo "FAIL: still present" ;;
   1) echo "PASS: gone" ;;
   *) echo "NOT VERIFIED: could not search" ;;
@@ -25,68 +26,72 @@ esac
 Save the output and the status together, then read the file.
 
 ```bash
-out=$(mktemp)
-make test > "$out" 2>&1
-echo "exit=$?"
-tail -n 20 "$out"
+out=$(mktemp) || exit 1
+status=0
+make test > "$out" 2>&1 || status=$?
+printf 'exit=%s log=%s\n' "$status" "$out"
 ```
 
-Look in the output for how many tests ran. Zero tests can still exit 0 in some runners.
+Read the log for failures, skips, and how many tests ran, then remove it. Zero tests can still exit 0 in some runners. These reporting snippets print a verdict; in automation, propagate the saved status instead of returning the status of `printf`.
 
 ## Show that only the intended files changed
 
-In a Git repository, `git status --short` also lists new files, which `git diff` does not. Ignored files appear in neither.
+Compare with the starting status so you can distinguish existing work. `git diff HEAD` includes staged and unstaged changes to tracked files. Inspect untracked files separately; ignored new files appear in neither command.
 
 ```bash
-git status --short
-git diff --stat
-git diff -- tests/      # were the checks themselves edited?
+git status --short --untracked-files=all
+git diff --stat HEAD
+git diff HEAD -- tests/      # were the checks themselves edited?
 ```
 
 Outside Git, take a snapshot before the work and compare after it:
 
 ```bash
-snap=$(mktemp -d)
-(cd data && find . -type f -exec sha256sum {} + | sort -k 2) > "$snap/before"
+set -o pipefail
+snap=$(mktemp -d) || exit 1
+snapshot() { (cd data && find . -type f -exec sha256sum {} + | LC_ALL=C sort); }
+snapshot > "$snap/before" || exit 2
 # ... the work happens here ...
-(cd data && find . -type f -exec sha256sum {} + | sort -k 2) > "$snap/after"
+snapshot > "$snap/after" || exit 2
 diff "$snap/before" "$snap/after"
 ```
 
 ## Show that every item was handled
 
-`comm` needs both lists sorted the same way. This prints what was requested but not done; empty output means nothing is missing.
+For one ID per line, compare both sorted lists. This catches omissions, extras, and duplicate counts. Confirm the request list itself covers the intended scope. Two empty lists agree too.
 
 ```bash
-LC_ALL=C sort requested.txt > "$snap/want"
-LC_ALL=C sort handled.txt > "$snap/got"
-LC_ALL=C comm -23 "$snap/want" "$snap/got"
-wc -l "$snap/want" "$snap/got"
+snap=$(mktemp -d) || exit 1
+LC_ALL=C sort requested.txt > "$snap/want" || exit 2
+LC_ALL=C sort handled.txt > "$snap/got" || exit 2
+diff "$snap/want" "$snap/got"
 ```
 
 ## Run the check on the version before the fix
 
-A separate worktree leaves the current work alone. The check should fail there and pass here.
+Use the actual pre-fix commit, not necessarily `main`. Here `before_commit` names that commit and `check` is an absolute path to the same executable check for both runs. It must exercise the working directory, not a shared installation.
 
 ```bash
-base=$(mktemp -d)
-git worktree add --detach "$base/old" main
-(cd "$base/old" && ./check.sh); echo "before: exit=$?"
-./check.sh; echo "after: exit=$?"
-git worktree remove "$base/old"
+base=$(mktemp -d) || exit 1
+git worktree add --detach "$base/old" "${before_commit:?}" || exit 2
+before=0 after=0
+(cd "$base/old" && "$check") || before=$?
+"$check" || after=$?
+printf 'before=%s after=%s\n' "$before" "$after"
+git worktree remove "$base/old" && rmdir "$base"
 ```
 
-If the check is new, copy it into the old worktree first, then remove the worktree with `--force`.
+Inspect both outputs for the specific failure. If removal fails, inspect the worktree for generated files rather than forcing deletion.
 
 ## Check values, not appearance
 
 ```bash
-jq -e '.status == "ok" and (.items | length) == 3' result.json
+jq -se 'length == 1 and (.[0] | .status == "ok" and (.items | type == "array" and length == 3))' result.json
 curl -fsS http://localhost:8080/health
 test -s report.csv
 ```
 
-`jq -e` exits nonzero when the result is false or null. `test -s` shows only that a file is not empty.
+`jq -e` judges the last output. `-s` collects the inputs so this check requires exactly one response and rejects a three-character string in place of an array. `curl -f` can accept a redirect; check the expected status and body for a health claim. `test -s` shows only that a file is not empty.
 
 ## Ways a check misleads
 

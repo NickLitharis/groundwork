@@ -11,7 +11,15 @@ An agent stops when the work looks done. Whether it is done is a separate questi
 
 Go back to the original request, not to your plan or your memory of it. List each thing it asked for, including limits such as "do not change the API". For each one, name what shows that it holds: a command and its output, a file and line, or the observed state of the system.
 
-Give each requirement one of three results: met, not met, or not verified. A requirement with no evidence is not verified, however likely it seems. Look also for changes nobody asked for.
+Before looking at the output, say what would count as correct and where that expectation comes from. Use the user's example, a contract, a known answer, or the previous version for behavior that must stay unchanged. Do not copy the result into the expected value. If two interpretations would lead to different verdicts, resolve the ambiguity or say what remains open.
+
+Give each requirement one result:
+
+- **Met:** the evidence matches the expectation for the requested scope.
+- **Not met:** a concrete observation contradicts the requirement.
+- **Not verified:** the expectation is unclear, the check could not run, or the evidence covers only part of the claim.
+
+Look also for changes nobody asked for.
 
 ## Check the result, not the report
 
@@ -21,21 +29,21 @@ Treat a subagent's "done" the same way. Inspect what it produced, and rerun the 
 
 ## Let system tools be the witness
 
-Your own judgment that the work is right is not evidence, and neither is another model's approval. Run a program and use its exit status and output. If you have a shell, use it; if you cannot run anything, mark the requirement not verified.
+Use evidence that can settle the question. A file can establish which setting was saved. To establish which setting a running service uses, inspect the service. A successful health check alone cannot show that a user's request went through the intended provider. Neither your confidence nor another model's approval fills that gap.
 
 Prefer small tools that already exist over a checking script you write yourself, because a new script can repeat your own mistake. Each question has a plain tool:
 
 | Question | Tool |
 |---|---|
-| Did only the intended files change? | `git status --short`, `git diff --stat` |
+| Did only the intended files change? | `git status --short --untracked-files=all`, `git diff --stat HEAD` |
 | Are two results the same? | `cmp`, `diff` |
-| Was every item handled? | `comm` on two sorted lists, `wc -l` |
+| Were exactly the requested items handled? | `diff` on two sorted lists of IDs |
 | Is the old text gone, or the new text there? | `grep` |
 | Is this data valid, and is the value right? | `jq -e`, or the format's own parser |
 | Did untouched files stay untouched? | `sha256sum`, then `sha256sum -c` |
 | Is the service answering? | `curl -f` |
 
-Use the project's own test, type check, and build commands first, where they exist. Open a test script before you trust it, then run the underlying test command yourself. Look for failures and for which tests ran, not only for how many. Write a script only for a question no existing tool answers.
+Use the project's own checks first. Inspect what the runner selects, what it asserts, and whether it propagates failures. Keep the project's setup when rerunning a check. Write a script only for a question no existing tool answers.
 
 Make each check decide, not just print. A command that prints a value still leaves you to judge it; a comparison with the expected value passes or fails. Keep the command, its exit status, and the lines that matter as the evidence. Do not filter the output down to the good news: read the errors and warnings before you shorten it.
 
@@ -43,7 +51,7 @@ Choose a check that reaches the way the work could fail. A build proves that it 
 
 ## Make sure the check can fail
 
-A check that finds no error is weak evidence by itself, because agents often miss errors in their own work. A check that cannot fail proves nothing. Before you rely on one, show that it catches the problem: run it on the state before the fix, or on a copy with the fault put back. Never break live data or shared state to do this.
+For a bug fix, run the same check before and after when safe. Confirm that it failed **for the reported reason** before the fix and passed afterwards. A missing dependency on the old version tells you nothing about the bug. For a new checker, try a known bad input as well as a good one. Never break live data or shared state to do this.
 
 Confirm that the check covered what you think it did. No tests selected, no files matched, a skipped step, or an ignored exit status can all look like success. In a shell pipeline, the exit status is normally that of the last command, so `run-tests | tail` can succeed when the tests failed; use `set -o pipefail` in Bash. A search that finds nothing may only have used the wrong words, so test it on a case you know exists.
 
@@ -57,13 +65,13 @@ An agent under pressure to pass a check may satisfy the check and not the reques
 - Errors caught and ignored, or a fallback that hides a failure.
 - Placeholders, stubs, or mock data left where real behavior was requested.
 
-When you find one, the requirement is not met, even though the check passes. If a requirement and its check conflict, stop and report the conflict. Do not change the check, and do not bend the work to pass it.
+A changed test is a reason to compare it with the request, not proof of a shortcut. A new requirement may make an old expectation wrong. If the check was weakened, seek independent evidence. If the conflict remains, report it rather than changing the check just to pass.
 
 Settle every concern you notice while checking. Run the check that would decide it, or list it as not verified. Do not describe a problem and then pass the work anyway. If two pieces of evidence disagree, such as a test that should fail and a report that it passed, run the check that settles it. Do not explain the difference away.
 
 ## Reproduce a problem before you report it
 
-Rejecting good work is also a mistake. Before you report a problem, run the case that shows it, and quote the code or output from the file as it is now. If you cannot reproduce it, list it as not verified, not as a defect.
+For a runtime claim, run the case when safe. Keep the input, expected result, and actual result. If it fails intermittently, report the failures and attempts; a successful retry does not erase a failure. Distinguish the observed symptom from a suspected cause. For a static claim, quote the conflicting text or setting directly.
 
 ## Verify work that is not code
 
@@ -85,9 +93,9 @@ State what was checked, how, and what it showed. Then list what is not met and w
 
 ## Example
 
-The request is "add CSV export, and keep the JSON export unchanged." The agent reports that all tests pass.
+The request is "add CSV export, keep JSON export unchanged, and support 100,000 rows." The agent reports that all tests pass.
 
-- **CSV export:** run it on a record with a comma, a quote, and a non-English name, then read the file back with a CSV parser. Result: met.
+- **CSV export:** export a record with a comma, a quote, and a non-English name. An independent CSV parser returns the expected headers and exactly one row with the original field values. Result: met for this case.
 - **JSON unchanged:** save the output from before and after on the same data and run `diff`. It exits 1 and shows one renamed field, and the JSON test was edited to expect it. Result: not met, although every test passes.
 - **Large exports:** no large dataset was available. Result: not verified, and the report says so.
 
@@ -101,7 +109,7 @@ The request is "add CSV export, and keep the JSON export unchanged." The agent r
 - Evidence collected before the last change, or from another version.
 - A problem noticed, mentioned, and passed.
 - "Should work" in place of a result.
-- A problem reported from reading alone, without running the case.
+- A suspected runtime failure reported as an observed one.
 - Endless checking of low-risk work.
 
 For the scope and limits of the sources, see [sources](references/sources.md).
