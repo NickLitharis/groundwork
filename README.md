@@ -4,7 +4,7 @@ Portable engineering skills for coding agents. Use them to scope a change, reaso
 
 ![Layered G monogram on a cobalt engineering grid](assets/groundwork.svg)
 
-**[Try a skill](#quick-start)** · [Browse all 25](#the-skills) · [Install](#install) · [Sources](#books-and-modern-practice) · [Evaluation](#evaluation)
+**[Try a skill](#quick-start)** · [Browse all 26](#the-skills) · [Install](#install) · [Sources](#books-and-modern-practice) · [Evaluation](#evaluation)
 
 ## Quick start
 
@@ -70,7 +70,7 @@ Start with [Planning](planning-principles/SKILL.md) when the outcome, scope, or 
 </details>
 
 <details>
-<summary><strong>Maintain and collaborate</strong> · 5 skills</summary>
+<summary><strong>Maintain and collaborate</strong> · 6 skills</summary>
 
 | Skill | Reach for it when… |
 |---|---|
@@ -79,6 +79,7 @@ Start with [Planning](planning-principles/SKILL.md) when the outcome, scope, or 
 | [Documentation](documentation-principles/SKILL.md) | You need to decide what readers need and where it belongs. |
 | [Communication](communication-principles/SKILL.md) | You need to report a result, failure, or question. |
 | [Debt](debt-principles/SKILL.md) | A deliberate shortcut needs a limit and a trigger for revisiting it. |
+| [Handoff](handoff-principles/SKILL.md) | Unfinished work must pass to another agent, session, or person. |
 
 </details>
 
@@ -128,7 +129,7 @@ Ask the agent to read the relevant `SKILL.md` from this checkout and load any li
 Choose a skill for the decision at hand. Each skill stands alone: an agent can use it without loading any other. For a stored-data migration, use Evolution. To define what records mean, use Data modeling. For a slow endpoint, use Performance.
 
 <details>
-<summary>Copyable prompts for all 25 skills</summary>
+<summary>Copyable prompts for all 26 skills</summary>
 
 ```text
 Read planning-principles/SKILL.md. Scope the CSV export and define observable acceptance.
@@ -155,6 +156,7 @@ Read communication-principles/SKILL.md. Write the final report on this migration
 Read review-principles/SKILL.md. Review this change for correctness, safety, and load before it ships.
 Read verification-principles/SKILL.md. Check whether this finished task meets every point of the original request.
 Read debt-principles/SKILL.md. Record this temporary single-process cache with its limit and the trigger for replacing it.
+Read handoff-principles/SKILL.md. Write the note that passes this half-migrated import to the next session, with the next step first.
 Read ui-design-principles/SKILL.md. Review this checkout form's contrast, error messages, and touch targets before the design is handed off.
 ```
 
@@ -207,6 +209,7 @@ Unix philosophy contributes cohesion, composition, and measurement without requi
 | Review | [Sources and limits](review-principles/references/sources.md). |
 | Verification | [Unix checks](verification-principles/references/unix-checks.md) and [sources and limits](verification-principles/references/sources.md). |
 | Debt | [Sources and limits](debt-principles/references/sources.md). |
+| Handoff | [Sources and limits](handoff-principles/references/sources.md). |
 | UI design | [Sources and limits](ui-design-principles/references/sources.md), including the WCAG and Nielsen Norman sources checked for the accessibility floors. |
 | Collection plan (book sources) | [Source registry](source-registry.md), with verification method and status for each source. |
 
@@ -235,7 +238,7 @@ The foundations use original synthesis informed by these sources. The linked not
 
 **What’s verified:** Skill structure and bundled reference links. The suite has not demonstrated reliable automatic selection or a comparative effectiveness benefit.
 
-Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 15 skills added after the original ten have not been evaluated. Of the ten evaluated skills, all except Version control have changed since those runs. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
+Early local experiments covered Planning and Engineering. A later smoke run covered eight specialist skills. The 16 skills added after the original ten have not been evaluated. Of the ten evaluated skills, all except Version control have changed since those runs. Research drafts, evaluation tooling, and run artifacts are excluded from the published collection.
 
 <details>
 <summary>Eight specialist smoke tasks (2026-11-21)</summary>
